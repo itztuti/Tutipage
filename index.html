@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutii! - Mi Página Estilo Carrd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --azul-cielo: #9ec8d5;
+      --azul-claro: #c3e0e9;
+      --azul-oscuro: #6894a3;
+      --crema-fondo: #fffdf7;
+      --crema-panel: #fbf7eb;
+      --beige-dorado: #c6b692;
+      --beige-claro: #e7dec5;
+      --texto-suave: #8d8066;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--texto-suave);
+      background-color: #eef6f8;
+      background-image:
+        linear-gradient(90deg, rgba(158, 200, 213, 0.22) 1px, transparent 1px),
+        linear-gradient(rgba(158, 200, 213, 0.22) 1px, transparent 1px);
+      background-size: 26px 26px;
+      display: flex;
+      justify-content: center;
+      padding: 25px 12px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .browser-window {
+      width: 100%;
+      max-width: 740px;
+      background-color: var(--crema-fondo);
+      border: 4px solid var(--beige-dorado);
+      border-radius: 24px;
+      box-shadow: 0 10px 25px rgba(104, 148, 163, 0.2);
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    .browser-top {
+      background-color: var(--azul-cielo);
+      padding: 12px 16px 0;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .browser-tab {
+      background-color: var(--crema-fondo);
+      color: var(--azul-oscuro);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      padding: 8px 24px;
+      border-radius: 16px 16px 0 0;
+      border: 2px dashed var(--beige-dorado);
+      border-bottom: none;
+    }
+
+    .browser-bar {
+      background-color: var(--crema-fondo);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--beige-claro);
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--beige-dorado);
+      font-size: 1.1rem;
+    }
+
+    .url-pill {
+      flex: 1;
+      background-color: var(--azul-cielo);
+      color: #ffffff;
+      text-align: center;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    .marquee-strip {
+      background-color: var(--beige-dorado);
+      color: #ffffff;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      padding: 5px 10px;
+      text-transform: uppercase;
+    }
+
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 14px 0;
+      background-color: var(--crema-panel);
+      border-bottom: 2px dashed var(--beige-dorado);
+    }
+
+    .sub-tab {
+      background-color: var(--beige-claro);
+      border: 2px dashed var(--beige-dorado);
+      border-bottom: none;
+      border-radius: 16px 16px 0 0;
+      padding: 7px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      color: var(--texto-suave);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      position: relative;
+      bottom: -2px;
+    }
+
+    .sub-tab:hover {
+      transform: translateY(-2px);
+    }
+
+    .sub-tab.active {
+      background-color: var(--crema-fondo);
+      color: var(--azul-oscuro);
+      border-bottom: 2px solid var(--crema-fondo);
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    /* ===== VISTA INICIO ===== */
+    .hero-section {
+      padding: 20px;
+      background-color: var(--crema-fondo);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .bio-bubble {
+      flex: 1;
+      background-color: var(--azul-cielo);
+      color: #ffffff;
+      padding: 18px 22px;
+      border-radius: 36px;
+      border: 3px dashed #ffffff;
+      box-shadow: 0 0 0 4px var(--azul-cielo);
+      text-align: center;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .avatar-square {
+      width: 125px;
+      height: 125px;
+      border-radius: 24px;
+      border: 4px solid var(--beige-dorado);
+      padding: 4px;
+      background-color: var(--crema-panel);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar-square img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 6px 20px 22px;
+      background-color: var(--crema-fondo);
+    }
+
+    .social-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--beige-claro);
+      border: 2.5px dashed var(--beige-dorado);
+      color: var(--texto-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .social-circle:hover {
+      transform: translateY(-4px) scale(1.06);
+      background-color: var(--azul-cielo);
+      border-color: var(--azul-oscuro);
+      color: #ffffff;
+    }
+
+    .striped-divider {
+      height: 24px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--azul-claro),
+        var(--azul-claro) 16px,
+        #ffffff 16px,
+        #ffffff 32px
+      );
+      border-top: 2px solid var(--beige-claro);
+      border-bottom: 2px solid var(--beige-claro);
+    }
+
+    .middle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      padding: 22px 20px;
+      background-color: var(--crema-fondo);
+    }
+
+    .header-box {
+      background-color: var(--beige-dorado);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      text-align: center;
+      padding: 8px 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .cloud-note {
+      background-color: var(--crema-panel);
+      border: 3px solid var(--beige-dorado);
+      border-radius: 24px;
+      padding: 16px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .name-ribbon {
+      background-color: var(--beige-claro);
+      border: 2px dashed var(--beige-dorado);
+      border-radius: 16px;
+      padding: 8px 16px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 12px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .tag-badge {
+      display: inline-block;
+      background-color: var(--azul-cielo);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      padding: 2px 10px;
+      border-radius: 8px;
+      margin-right: 6px;
+      font-size: 0.82rem;
+    }
+
+    .tag-badge.beige {
+      background-color: var(--beige-dorado);
+    }
+
+    .bottom-blue-section {
+      background-color: var(--azul-cielo);
+      padding: 22px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      gap: 14px;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    .blue-col h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      text-align: center;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .blue-col p {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .stars {
+      text-align: center;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      color: var(--crema-fondo);
+      margin-top: 6px;
+    }
+
+    .center-showcase {
+      background-color: var(--crema-fondo);
+      padding: 8px;
+      border-radius: 16px;
+      border: 3px solid var(--beige-dorado);
+      height: 190px;
+      overflow: hidden;
+    }
+
+    .center-showcase img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* ===== VISTA KINNIES ===== */
+    .kinnies-container {
+      padding: 22px 20px;
+      background-color: var(--crema-fondo);
+    }
+
+    .kinnies-banner {
+      background-color: var(--azul-cielo);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      border: 2px dashed #ffffff;
+    }
+
+    .kinnies-banner h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+    }
+
+    .kinnies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .kinnie-card {
+      background-color: var(--crema-panel);
+      border: 2.5px solid var(--beige-dorado);
+      border-radius: 18px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 4px 0 var(--beige-claro);
+    }
+
+    .kinnie-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px dashed var(--azul-cielo);
+      margin-bottom: 8px;
+    }
+
+    .kinnie-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--azul-oscuro);
+      font-size: 1.05rem;
+    }
+
+    .kinnie-card span {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+      font-weight: 700;
+    }
+
+    /* ===== VISTA "!!" ===== */
+    .notes-game-container {
+      padding: 22px 20px 45px;
+      background-color: var(--crema-fondo);
+    }
+
+    .draw-box {
+      background-color: var(--crema-panel);
+      border: 3px dashed var(--beige-dorado);
+      border-radius: 22px;
+      padding: 18px;
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+
+    .draw-box h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--azul-oscuro);
+      text-align: center;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .draw-hint {
+      text-align: center;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .name-input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .name-input-row label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      color: var(--azul-oscuro);
+    }
+
+    .name-input-row input {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--beige-dorado);
+      background-color: var(--crema-fondo);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      color: var(--texto-suave);
+      outline: none;
+    }
+
+    .name-input-row input:focus {
+      border-color: var(--azul-oscuro);
+    }
+
+    .palette-panel {
+      background-color: var(--crema-fondo);
+      border: 2px solid var(--beige-claro);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .palette-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .color-swatches {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      justify-items: center;
+    }
+
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1.5px var(--beige-dorado);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .swatch.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2.5px var(--azul-oscuro);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tool-actions {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+      justify-content: flex-end;
+    }
+
+    .tool-btn {
+      background-color: var(--beige-claro);
+      border: 2px solid var(--beige-dorado);
+      color: var(--texto-suave);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tool-btn.active, .tool-btn:hover {
+      background-color: var(--azul-cielo);
+      border-color: var(--azul-oscuro);
+      color: #ffffff;
+    }
+
+    .canvas-wrapper {
+      background-color: #ffffff;
+      border: 3px solid var(--beige-dorado);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    #noteCanvas {
+      display: block;
+      width: 100%;
+      height: 220px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .send-note-btn {
+      width: 100%;
+      background-color: var(--azul-cielo);
+      color: #ffffff;
+      border: 2px dashed #ffffff;
+      box-shadow: 0 0 0 3px var(--azul-cielo);
+      border-radius: 16px;
+      padding: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .send-note-btn:hover {
+      background-color: var(--azul-oscuro);
+      transform: translateY(-2px);
+    }
+
+    .collage-section {
+      background-color: var(--crema-panel);
+      border: 2px dashed var(--beige-dorado);
+      border-radius: 22px;
+      padding: 20px 18px 75px;
+      min-height: 480px;
+    }
+
+    .collage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .collage-header h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--azul-oscuro);
+      font-size: 1.25rem;
+    }
+
+    .collage-count {
+      background-color: var(--beige-claro);
+      border: 2px solid var(--beige-dorado);
+      padding: 3px 12px;
+      border-radius: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px 16px;
+      align-items: start;
+    }
+
+    .polaroid-card {
+      background-color: #ffffff;
+      border: 2px solid var(--beige-claro);
+      border-radius: 6px;
+      padding: 9px 9px 12px;
+      box-shadow: 0 6px 14px rgba(141, 128, 102, 0.18);
+      text-align: center;
+    }
+
+    .polaroid-card:nth-child(3n+1) {
+      transform: rotate(-1.5deg);
+    }
+
+    .polaroid-card:nth-child(3n+2) {
+      transform: rotate(1deg);
+    }
+
+    .polaroid-card:nth-child(3n) {
+      transform: rotate(2deg);
+    }
+
+    .polaroid-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: var(--crema-fondo);
+      border: 1.5px solid var(--beige-claro);
+      overflow: hidden;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .polaroid-author {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--azul-oscuro);
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    .collage-empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 16px;
+      font-family: 'Fredoka', sans-serif;
+      color: var(--beige-dorado);
+      font-size: 1rem;
+    }
+
+    /* ===== VISTA CUI ===== */
+    .cui-tab-container {
+      padding: 20px 18px 36px;
+      background-color: var(--crema-fondo);
+    }
+
+    .wallet-banner {
+      background-color: var(--azul-cielo);
+      color: #ffffff;
+      border-radius: 18px;
+      border: 2px dashed #ffffff;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .wallet-banner h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+    }
+
+    .pesos-pill {
+      background-color: var(--crema-fondo);
+      color: var(--azul-oscuro);
+      border: 2px solid var(--beige-dorado);
+      border-radius: 14px;
+      padding: 6px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+    }
+
+    .social-info-note {
+      background-color: var(--crema-panel);
+      border: 2px solid var(--beige-claro);
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--azul-oscuro);
+      margin-bottom: 18px;
+    }
+
+    .berry-shop-box {
+      background-color: var(--crema-panel);
+      border: 3px dashed var(--beige-dorado);
+      border-radius: 22px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .berry-shop-box h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--azul-oscuro);
+      font-size: 1.18rem;
+      margin-bottom: 4px;
+    }
+
+    .berry-shop-subtitle {
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .berry-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .berry-counter-pill {
+      background-color: var(--crema-fondo);
+      border: 2px solid var(--beige-dorado);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      color: var(--azul-oscuro);
+    }
+
+    .berry-action-btn {
+      background-color: var(--azul-cielo);
+      color: #ffffff;
+      border: 2px solid var(--azul-oscuro);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .berry-action-btn:hover:not(:disabled) {
+      background-color: var(--azul-oscuro);
+      transform: translateY(-1px);
+    }
+
+    .berry-action-btn:disabled {
+      background-color: var(--beige-claro);
+      border-color: var(--beige-dorado);
+      color: var(--texto-suave);
+      cursor: default;
+    }
+
+    .wardrobe-box {
+      background-color: var(--crema-panel);
+      border: 3px dashed var(--beige-dorado);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .wardrobe-box h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--azul-oscuro);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .wardrobe-subtitle {
+      text-align: center;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .equipped-status {
+      background-color: var(--crema-fondo);
+      border: 2px solid var(--beige-claro);
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 12px;
+    }
+
+    .owned-items-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .equip-btn {
+      background-color: var(--beige-claro);
+      border: 2px solid var(--beige-dorado);
+      color: var(--azul-oscuro);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.84rem;
+      padding: 7px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .equip-btn.active, .equip-btn:hover {
+      background-color: var(--azul-cielo);
+      border-color: var(--azul-oscuro);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .shop-box {
+      background-color: var(--crema-panel);
+      border: 3px dashed var(--beige-dorado);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .shop-box h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--azul-oscuro);
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .shop-subtitle {
+      text-align: center;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .shop-item-card {
+      background-color: var(--crema-fondo);
+      border: 2px solid var(--beige-dorado);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .shop-item-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      color: var(--azul-oscuro);
+    }
+
+    .shop-item-price {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--texto-suave);
+    }
+
+    .buy-btn {
+      width: 100%;
+      background-color: var(--azul-cielo);
+      color: #ffffff;
+      border: 2px solid var(--azul-oscuro);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .buy-btn:hover:not(:disabled) {
+      background-color: var(--azul-oscuro);
+      transform: translateY(-1px);
+    }
+
+    .buy-btn:disabled {
+      background-color: var(--beige-claro);
+      border-color: var(--beige-dorado);
+      color: var(--texto-suave);
+      cursor: default;
+    }
+
+    /* ===== CHEQUE DE 10 PESOS CADA 5 MINUTOS ===== */
+    .reward-check-banner {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1001;
+      display: none;
+      background-color: #fffdf7;
+      border: 3px dashed #c6b692;
+      box-shadow: 0 8px 20px rgba(104, 148, 163, 0.35);
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-family: 'Fredoka', sans-serif;
+      color: #6894a3;
+      font-size: 0.92rem;
+      cursor: pointer;
+      animation: pulseCheck 1.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseCheck {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    footer {
+      background-color: var(--crema-fondo);
+      text-align: center;
+      padding: 12px;
+      font-family: 'Fredoka', sans-serif;
+      color: var(--azul-oscuro);
+      font-size: 0.9rem;
+      border-top: 2px solid var(--beige-claro);
+    }
+
+    /* ===== FRESITA PEQUEÑA OCASIONAL ===== */
+    .tiny-strawberry {
+      position: fixed;
+      width: 34px;
+      height: 38px;
+      z-index: 998;
+      display: none;
+      cursor: pointer;
+      touch-action: none;
+      filter: drop-shadow(0 4px 6px rgba(249, 65, 68, 0.25));
+      transition: transform 0.15s ease;
+    }
+
+    .tiny-strawberry:hover {
+      transform: scale(1.15);
+    }
+
+    .tiny-strawberry svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ===== PARTICULAS DE RASTRO ARCOIRIS Y ESTRELLAS CAYENDO ===== */
+    .trail-dot {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 997;
+      opacity: 0.85;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .falling-star {
+      position: fixed;
+      top: -24px;
+      font-size: 16px;
+      pointer-events: none;
+      z-index: 997;
+      color: #ffd166;
+      text-shadow: 0 0 6px rgba(255, 209, 102, 0.9);
+      animation: starFall 1.5s linear forwards;
+    }
+
+    @keyframes starFall {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(240deg) scale(0.75);
+        opacity: 0;
+      }
+    }
+
+    /* ===== CUI / MASCOTA DIBUJADA LIBRE POR TODA LA PÁGINA ===== */
+    .floating-pet {
+      position: fixed;
+      left: 40px;
+      top: 90px;
+      width: 96px;
+      height: 88px;
+      z-index: 999;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      filter: drop-shadow(0 8px 12px rgba(104, 148, 163, 0.25));
+      will-change: transform, left, top;
+      transition: filter 0.2s ease;
+    }
+
+    .floating-pet:active {
+      cursor: grabbing;
+    }
+
+    .floating-pet.power-glow {
+      filter:
+        drop-shadow(0 0 12px rgba(255, 225, 105, 0.95))
+        drop-shadow(0 0 20px rgba(255, 175, 204, 0.85));
+    }
+
+    .floating-pet svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    @media (max-width: 650px) {
+      .hero-section {
+        flex-direction: column-reverse;
+      }
+      .middle-grid, .bottom-blue-section, .kinnies-grid, .shop-grid {
+        grid-template-columns: 1fr;
+      }
+      .polaroid-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 12px;
+      }
+      .polaroid-card:nth-child(n) {
+        transform: none;
+      }
+      .sub-tabs {
+        gap: 6px;
+      }
+      .sub-tab {
+        padding: 7px 12px;
+        font-size: 0.86rem;
+      }
+      .floating-pet {
+        width: 84px;
+        height: 78px;
+      }
+      .tiny-strawberry {
+        width: 30px;
+        height: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="browser-window">
+    <div class="browser-top">
+      <div class="browser-tab">🍰 Tutii! </div>
+    </div>
+
+    <div class="browser-bar">
+      <div class="nav-icons">
+        <i class="fa-solid fa-chevron-left"></i>
+        <i class="fa-solid fa-house"></i>
+        <i class="fa-solid fa-chevron-right"></i>
+      </div>
+      <div class="url-pill">https://tutii.carrd.co</div>
+      <div class="nav-icons">
+        <i class="fa-solid fa-bars"></i>
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+    </div>
+
+    <div class="marquee-strip">
+      ✦ welcome to my profile ✦ welcome to my profile ✦
+    </div>
+
+    <div class="sub-tabs" role="tablist">
+      <button type="button" class="sub-tab active" data-tab="inicio">🍮 Inicio</button>
+      <button type="button" class="sub-tab" data-tab="kinnies">🧁 Kinnies</button>
+      <button type="button" class="sub-tab" data-tab="notas">🍨 !! </button>
+      <button type="button" class="sub-tab" data-tab="cui">🐹 Cui</button>
+    </div>
+
+    <!-- ==================== PESTAÑA 1: INICIO ==================== -->
+    <div id="view-inicio" class="tab-view active">
+      <section class="hero-section">
+        <div class="bio-bubble">
+          ¡Hola! Bienvenida/o a mi perfil, aqui puedes conocerme un poco mas y encontrarme en mis distintas redes sociales. Espero que te guste mi perfil y te quedes un ratito por aqui 
+        </div>
+        <div class="avatar-square">
+          <img src="https://i.pinimg.com/736x/79/4e/f4/794ef444d2bb01a5c6a6fdd66464a51c.jpg" alt="Mi Avatar">
+        </div>
+      </section>
+
+      <nav class="social-row" aria-label="Mis redes sociales">
+        <a href="https://www.instagram.com/itzttur1?evlk=MXg3aGgzMjZsdmh6NQ==" target="_blank" rel="noopener noreferrer" class="social-circle social-reward-link" data-social="ig" title="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.tiktok.com/@tu_tti_i?_r=1&_t=ZS-9BtzJ7oxSCq" target="_blank" rel="noopener noreferrer" class="social-circle social-reward-link" data-social="tt" title="TikTok">
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+        <a href="https://youtube.com/@tu_tt_i?si=gu5Wg9W69EL8Rcrc" target="_blank" rel="noopener noreferrer" class="social-circle social-reward-link" data-social="yt" title="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+        <a href="https://pin.it/3WVQwb5JB" target="_blank" rel="noopener noreferrer" class="social-circle social-reward-link" data-social="pin" title="Pinterest">
+          <i class="fa-brands fa-pinterest-p"></i>
+        </a>
+        <a href="https://open.spotify.com/user/31znfnwvc63p77v3mk4ckoilgvci?si=r7p9_gd-T7KusXo9eQaJTg&utm_source=copy-link&sci=spotify%3Acard-config%3A6gwbXVnpIAaWTT5C6waXQB" target="_blank" rel="noopener noreferrer" class="social-circle social-reward-link" data-social="sp" title="Spotify">
+          <i class="fa-brands fa-spotify"></i>
+        </a>
+        <a href="https://discord.gg/fQNtNUvn" target="_blank" rel="noopener noreferrer" class="social-circle social-reward-link" data-social="dc" title="Discord">
+          <i class="fa-brands fa-discord"></i>
+        </a>
+      </nav>
+
+      <div class="striped-divider"></div>
+
+      <section class="middle-grid">
+        <div>
+          <div class="header-box">Sobre mi</div>
+          <div class="cloud-note">
+            No se que poner aqui...<br>
+        
+          </div>
+        </div>
+
+        <div>
+          <div class="name-ribbon">🍮 Aleja / Tutii</div>
+          <div class="tag-list">
+            <div>
+              <span class="tag-badge">Aqui</span> podras encontrar cosas sobre mi junto a mis redes sociales por si te interesa :p
+            </div>
+            <div>
+              <span class="tag-badge beige">!</span> No interactuar si buscas peleas o envías mensajes ofensivos.
+            </div>
+            <div>
+              <span class="tag-badge">nota!</span> Mis mensajes directos siempre están abiertos ♡
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="striped-divider"></div>
+
+      <section class="bottom-blue-section">
+        <div class="blue-col">
+          <h3>gustos &amp; Gustos</h3>
+          <p>Dibujar, dormir, cocinar, ver series y mas.</p>
+          <div class="stars">★★★★★★★★☆☆</div>
+        </div>
+
+        <div class="center-showcase">
+          <img src="https://i.pinimg.com/736x/33/8e/49/338e490c83c5ed911cda9b65eb173888.jpg" alt="Postres pastel">
+        </div>
+
+        <div class="blue-col">
+          <h3>Video juegos</h3>
+          <p>Genshin impact, Brawl stars, Cookie run, Roblox, Fall guys, Honkai star rail, Among us.</p>
+          <div class="stars">★★★★★★★★★★</div>
+          <div class="stars">★★★★★★★☆☆☆</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PESTAÑA 2: KINNIES ==================== -->
+    <div id="view-kinnies" class="tab-view">
+      <div class="kinnies-container">
+        <div class="kinnies-banner">
+          <h2>🧁 Mis Kinnies</h2>
+          <p style="font-size: 0.88rem; margin-top: 4px;">Personajes con los que me identifico ♡</p>
+        </div>
+
+        <div class="kinnies-grid">
+          <div class="kinnie-card">
+            <img src="https://i.pinimg.com/736x/08/5c/62/085c6204d2829a0b7f4082246c9b612e.jpg" alt="Kinnie 1">
+            <h3>Marinette</h3>
+            <span>Miracolous</span>
+          </div>
+
+          <div class="kinnie-card">
+            <img src="https://i.pinimg.com/736x/8e/e9/9b/8ee99b385543f0753e975dd8098d543a.jpg" alt="Kinnie 2">
+            <h3>Madoka</h3>
+            <span>Madoka magica</span>
+          </div>
+
+          <div class="kinnie-card">
+            <img src="https://i.pinimg.com/736x/d1/fe/3f/d1fe3fe9fb026d887d8fa6cb1ce999c8.jpg" alt="Kinnie 3">
+            <h3>Sua</h3>
+            <span>Alien stage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PESTAÑA 3: "!!" ==================== -->
+    <div id="view-notas" class="tab-view">
+      <div class="notes-game-container">
+        <div class="draw-box">
+          <h2>✎ Dibuja una notita</h2>
+          <p class="draw-hint">Pon tu nombre, elige un color y dibuja lo que quieras para sumarlo al collage (+10 pesos).</p>
+
+          <div class="name-input-row">
+            <label for="authorName">Tu nombre o apodo:</label>
+            <input type="text" id="authorName" maxlength="24" placeholder="Escribe tu nombre aquí...">
+          </div>
+
+          <div class="palette-panel">
+            <span class="palette-label">Paleta de colores (16 colores):</span>
+            <div class="color-swatches" title="Colores">
+              <button type="button" class="swatch active" data-color="#6894a3" style="background-color: #6894a3;" aria-label="Azul pastel"></button>
+              <button type="button" class="swatch" data-color="#457b9d" style="background-color: #457b9d;" aria-label="Azul cielo"></button>
+              <button type="button" class="swatch" data-color="#1d3557" style="background-color: #1d3557;" aria-label="Azul marino"></button>
+              <button type="button" class="swatch" data-color="#74c69d" style="background-color: #74c69d;" aria-label="Menta"></button>
+              <button type="button" class="swatch" data-color="#52b788" style="background-color: #52b788;" aria-label="Verde"></button>
+              <button type="button" class="swatch" data-color="#f9c74f" style="background-color: #f9c74f;" aria-label="Amarillo"></button>
+              <button type="button" class="swatch" data-color="#f8961e" style="background-color: #f8961e;" aria-label="Naranja"></button>
+              <button type="button" class="swatch" data-color="#f94144" style="background-color: #f94144;" aria-label="Rojo"></button>
+
+              <button type="button" class="swatch" data-color="#ffafcc" style="background-color: #ffafcc;" aria-label="Rosa chicle"></button>
+              <button type="button" class="swatch" data-color="#e5989b" style="background-color: #e5989b;" aria-label="Rosa palo"></button>
+              <button type="button" class="swatch" data-color="#b5838d" style="background-color: #b5838d;" aria-label="Malva"></button>
+              <button type="button" class="swatch" data-color="#9d4edd" style="background-color: #9d4edd;" aria-label="Morado"></button>
+              <button type="button" class="swatch" data-color="#c6b692" style="background-color: #c6b692;" aria-label="Beige"></button>
+              <button type="button" class="swatch" data-color="#8d8066" style="background-color: #8d8066;" aria-label="Café"></button>
+              <button type="button" class="swatch" data-color="#6c757d" style="background-color: #6c757d;" aria-label="Gris"></button>
+              <button type="button" class="swatch" data-color="#2b2d42" style="background-color: #2b2d42;" aria-label="Carbón"></button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="tool-actions">
+              <button type="button" class="tool-btn active" id="penBtn"><i class="fa-solid fa-pen"></i> Lápiz</button>
+              <button type="button" class="tool-btn" id="eraserBtn"><i class="fa-solid fa-eraser"></i> Borrador</button>
+              <button type="button" class="tool-btn" id="clearCanvasBtn"><i class="fa-solid fa-trash"></i> Limpiar</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas id="noteCanvas" width="440" height="220"></canvas>
+          </div>
+
+          <button type="button" class="send-note-btn" id="sendNoteBtn">
+            <i class="fa-solid fa-paper-plane"></i> Enviar notita al collage (+10 pesos)
+          </button>
+        </div>
+
+        <div class="collage-section">
+          <div class="collage-header">
+            <h3>✧ Collage de notitas</h3>
+            <span class="collage-count" id="collageCounter">0 notas guardadas</span>
+          </div>
+
+          <div class="polaroid-grid" id="polaroidGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PESTAÑA 4: CUI ==================== -->
+    <div id="view-cui" class="tab-view">
+      <div class="cui-tab-container">
+        <div class="wallet-banner">
+          <h2>🐹 Cui</h2>
+          <div class="pesos-pill" id="pesosDisplay">💰 0 pesos</div>
+        </div>
+
+        <div class="social-info-note">
+          ♡ ¡Por seguirme en cada red social tendrás dinero para el cui! (+5 pesos por cada red social)
+        </div>
+
+        <!-- FRESAS: COMPRAR A 5 PESOS, MAXIMO 10 FRESAS -->
+        <div class="berry-shop-box">
+          <h3>🍓 Fresitas para el cui</h3>
+          <p class="berry-shop-subtitle">Cada fresa cuesta 5 pesos (máximo 10 fresas). Al comer una da efectos especiales.</p>
+          <div class="berry-controls">
+            <span class="berry-counter-pill" id="berryCountDisplay">🍓 0 / 10 fresas</span>
+            <button type="button" class="berry-action-btn" id="buyBerryBtn">Comprar fresa (5 pesos)</button>
+            <button type="button" class="berry-action-btn" id="feedBerryBtn">Dar fresa al cui</button>
+          </div>
+        </div>
+
+        <!-- APARTADO 1: PONERSE ACCESORIO (SOLO 1 A LA VEZ) -->
+        <div class="wardrobe-box">
+          <h3>✦ Ponerse accesorio</h3>
+          <p class="wardrobe-subtitle">Solo puedes llevar 1 accesorio de cabeza puesto a la vez. Toca uno para ponerlo o quitarlo.</p>
+          <div class="equipped-status" id="equippedStatus">Accesorio actual: Ninguno</div>
+          <div class="owned-items-row" id="ownedItemsRow"></div>
+        </div>
+
+        <!-- APARTADO 2: TIENDA DE ACCESORIOS DE CABEZA (10 PESOS CADA UNO) -->
+        <div class="shop-box">
+          <h3>🛍️ Tienda de cabeza</h3>
+          <p class="shop-subtitle">Todos los accesorios son para la cabeza y cuestan 10 pesos.</p>
+          <div class="shop-grid" id="shopHeadGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      ( Hecho por mi XDDDD )
+    </footer>
+  </div>
+
+  <!-- ==================== CHEQUE DE 10 PESOS CADA 5 MINUTOS ==================== -->
+  <button type="button" class="reward-check-banner" id="rewardCheckBtn">
+    🎟️ ¡Cheque de +10 pesos! Toca aquí para cobrar
+  </button>
+
+  <!-- ==================== FRESITA PEQUEÑA OCASIONAL ==================== -->
+  <div class="tiny-strawberry" id="tinyStrawberry" aria-label="Fresita">
+    <svg viewBox="0 0 40 44" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 20 8 Q 11 2 9 10 Q 15 11 20 8 Z" fill="#74c69d" stroke="#3d6652" stroke-width="1.8"/>
+      <path d="M 20 8 Q 29 2 31 10 Q 25 11 20 8 Z" fill="#74c69d" stroke="#3d6652" stroke-width="1.8"/>
+      <path d="M 20 8 Q 20 1 24 4 Q 23 9 20 8 Z" fill="#52b788" stroke="#3d6652" stroke-width="1.6"/>
+      <path d="M 8 14 C 8 9, 32 9, 32 14 C 34 25, 25 38, 20 40 C 15 38, 6 25, 8 14 Z"
+            fill="#ff6b8b" stroke="#8d3b4e" stroke-width="2.2"/>
+      <circle cx="15" cy="18" r="1.3" fill="#fffdf7"/>
+      <circle cx="25" cy="18" r="1.3" fill="#fffdf7"/>
+      <circle cx="20" cy="23" r="1.3" fill="#fffdf7"/>
+      <circle cx="15" cy="28" r="1.3" fill="#fffdf7"/>
+      <circle cx="25" cy="28" r="1.3" fill="#fffdf7"/>
+      <circle cx="20" cy="33" r="1.3" fill="#fffdf7"/>
+    </svg>
+  </div>
+
+  <!-- ==================== CUI / MASCOTA DIBUJADA CON OJOS GRANDES ==================== -->
+  <div class="floating-pet" id="floatingPet" aria-label="Cui flotante">
+    <svg id="cuiSvg" viewBox="0 0 110 100" xmlns="http://www.w3.org/2000/svg">
+      <!-- Destellos cuando brilla -->
+      <g id="cuiSparkles" opacity="0">
+        <path d="M 14 18 L 16.5 23.5 L 22 26 L 16.5 28.5 L 14 34 L 11.5 28.5 L 6 26 L 11.5 23.5 Z" fill="#ffd166"/>
+        <path d="M 98 14 L 100 18.5 L 104.5 20.5 L 100 22.5 L 98 27 L 96 22.5 L 91.5 20.5 L 96 18.5 Z" fill="#ffafcc"/>
+        <path d="M 96 74 L 98 78 L 102 80 L 98 82 L 96 86 L 94 82 L 90 80 L 94 78 Z" fill="#9ec8d5"/>
+      </g>
+
+      <!-- Líneas de aire cuando sopla -->
+      <g id="cuiPuffLines" opacity="0">
+        <path d="M 10 54 Q 2 50 6 44" fill="none" stroke="#9ec8d5" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M 8 63 Q 0 63 4 69" fill="none" stroke="#9ec8d5" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Orejas del cui -->
+      <ellipse cx="34" cy="25" rx="9" ry="6.5" transform="rotate(-22 34 25)" fill="#b87344" stroke="#5c4738" stroke-width="2.6"/>
+      <ellipse cx="78" cy="25" rx="9" ry="6.5" transform="rotate(22 78 25)" fill="#fff6e6" stroke="#5c4738" stroke-width="2.6"/>
+
+      <!-- Patitas -->
+      <ellipse cx="32" cy="84" rx="9" ry="5.5" fill="#fff6e6" stroke="#5c4738" stroke-width="2.6"/>
+      <ellipse cx="82" cy="84" rx="9" ry="5.5" fill="#fff6e6" stroke="#5c4738" stroke-width="2.6"/>
+
+      <!-- Cuerpo principal del cui -->
+      <path id="cuiBody"
+            d="M 20 56
+               C 18 32, 34 20, 56 20
+               C 80 20, 96 34, 96 58
+               C 96 76, 82 84, 58 84
+               C 32 84, 21 75, 20 56 Z"
+            fill="#fff8ec" stroke="#5c4738" stroke-width="3"/>
+
+      <!-- Mancha café del cui -->
+      <path id="cuiPatch"
+            d="M 20 56
+               C 19 36, 31 23, 49 21
+               C 44 37, 46 61, 39 81
+               C 26 78, 21 69, 20 56 Z"
+            fill="#b87344"/>
+      <path d="M 20 56
+               C 19 36, 31 23, 49 21
+               C 44 37, 46 61, 39 81
+               C 26 78, 21 69, 20 56 Z"
+            fill="none" stroke="#5c4738" stroke-width="2.5"/>
+
+      <!-- Mejillas rosadas -->
+      <ellipse id="cheekL" cx="52" cy="60" rx="6.5" ry="4.2" fill="#ff9ebb" opacity="0.65"/>
+      <ellipse id="cheekR" cx="86" cy="60" rx="6.5" ry="4.2" fill="#ff9ebb" opacity="0.65"/>
+
+      <!-- Ojos grandes expresivos -->
+      <g id="cuiEyes">
+        <circle cx="57" cy="46" r="10.5" fill="#2b2623"/>
+        <circle cx="53.5" cy="42.5" r="3.8" fill="#ffffff"/>
+        <circle cx="60" cy="49" r="1.8" fill="#ffffff"/>
+
+        <circle cx="84" cy="46" r="10.5" fill="#2b2623"/>
+        <circle cx="80.5" cy="42.5" r="3.8" fill="#ffffff"/>
+        <circle cx="87" cy="49" r="1.8" fill="#ffffff"/>
+      </g>
+
+      <!-- Cejas -->
+      <g id="cuiBrows" opacity="0"></g>
+
+      <!-- Gotitas de llanto -->
+      <g id="cuiTears" opacity="0">
+        <path d="M 46 54 Q 42 61 46 65 Q 50 61 46 54 Z" fill="#8ecae6"/>
+        <path d="M 94 54 Q 90 61 94 65 Q 98 61 94 54 Z" fill="#8ecae6"/>
+      </g>
+
+      <!-- Naricita y boquita -->
+      <g id="cuiNoseMouth">
+        <ellipse cx="71" cy="54" rx="4.2" ry="3" fill="#f4978e" stroke="#5c4738" stroke-width="1.8"/>
+        <path d="M 71 57 Q 67 62 63 60 M 71 57 Q 75 62 79 60" fill="none" stroke="#5c4738" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Accesorio de cabeza equipado (solo 1 a la vez) -->
+      <g id="petHatLayer" opacity="0"></g>
+    </svg>
+  </div>
+
+  <script>
+    // 1. Cambio entre Inicio, Kinnies, !! y Cui
+    const tabs = document.querySelectorAll('.sub-tab');
+    const views = {
+      inicio: document.getElementById('view-inicio'),
+      kinnies: document.getElementById('view-kinnies'),
+      notas: document.getElementById('view-notas'),
+      cui: document.getElementById('view-cui')
+    };
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        Object.values(views).forEach(v => v.classList.remove('active'));
+        if (views[target]) {
+          views[target].classList.add('active');
+        }
+      });
+    });
+
+    // 2. Economía: redes sociales +5, fresa +5, nota en collage +10, fresas max 10 (5 pesos), accesorios cabeza 10 pesos
+    const ECONOMY_KEY = 'tutii_cui_economia_v2';
+    const MAX_BERRIES = 10;
+    const BERRY_PRICE = 5;
+
+    const pesosDisplay = document.getElementById('pesosDisplay');
+    const rewardCheckBtn = document.getElementById('rewardCheckBtn');
+    const berryCountDisplay = document.getElementById('berryCountDisplay');
+    const buyBerryBtn = document.getElementById('buyBerryBtn');
+    const feedBerryBtn = document.getElementById('feedBerryBtn');
+
+    const HEAD_ACCESSORIES = [
+      { id: 'crown', name: '👑 Corona', price: 10 },
+      { id: 'berry_hat', name: '🍓 Gorro fresa', price: 10 },
+      { id: 'beret', name: '🎨 Boina crema', price: 10 },
+      { id: 'bunny_ears', name: '🐰 Orejas conejo', price: 10 },
+      { id: 'chef_hat', name: '👨‍🍳 Gorro chef', price: 10 },
+      { id: 'cowboy_hat', name: '🤠 Sombrero vaquero', price: 10 },
+      { id: 'bow_pink', name: '🎀 Moño rosa', price: 10 },
+      { id: 'party_hat', name: '🎉 Gorro fiesta', price: 10 },
+      { id: 'halo', name: '😇 Aureola', price: 10 },
+      { id: 'berry_headband', name: '🍒 Vincha fresitas', price: 10 },
+      { id: 'cat_cap', name: '🐱 Gorro gatito', price: 10 },
+      { id: 'sky_beret', name: '🩵 Boina cielo', price: 10 },
+      { id: 'star_crown', name: '⭐ Corona estrellas', price: 10 },
+      { id: 'bear_hood', name: '🧸 Gorro osito', price: 10 },
+      { id: 'cloud_tiara', name: '☁️ Tiara nube', price: 10 }
+    ];
+
+    let economyState = {
+      pesos: 0,
+      berries: 0,
+      owned: [],
+      equippedHead: null
+    };
+
+    function loadEconomy() {
+      try {
+        const raw = localStorage.getItem(ECONOMY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          economyState = {
+            pesos: typeof parsed.pesos === 'number' ? parsed.pesos : 0,
+            berries: typeof parsed.berries === 'number' ? Math.min(MAX_BERRIES, Math.max(0, parsed.berries)) : 0,
+            owned: Array.isArray(parsed.owned) ? parsed.owned : [],
+            equippedHead: parsed.equippedHead || null
+          };
+        }
+      } catch {}
+    }
+
+    function saveEconomy() {
+      try {
+        localStorage.setItem(ECONOMY_KEY, JSON.stringify(economyState));
+      } catch {}
+    }
+
+    function addPesos(amount) {
+      economyState.pesos += amount;
+      saveEconomy();
+      updateEconomyUI();
+    }
+
+    function updateEconomyUI() {
+      pesosDisplay.textContent = `💰 ${economyState.pesos} pesos`;
+      berryCountDisplay.textContent = `🍓 ${economyState.berries} / ${MAX_BERRIES} fresas`;
+      buyBerryBtn.disabled = economyState.berries >= MAX_BERRIES || economyState.pesos < BERRY_PRICE;
+      feedBerryBtn.disabled = economyState.berries <= 0;
+      renderHeadShopAndEquip();
+      applyHeadAccessoryToCui();
+    }
+
+    buyBerryBtn.addEventListener('click', () => {
+      if (economyState.berries >= MAX_BERRIES || economyState.pesos < BERRY_PRICE) return;
+      economyState.pesos -= BERRY_PRICE;
+      economyState.berries += 1;
+      saveEconomy();
+      updateEconomyUI();
+    });
+
+    feedBerryBtn.addEventListener('click', () => {
+      if (economyState.berries <= 0) return;
+      economyState.berries -= 1;
+      saveEconomy();
+      updateEconomyUI();
+      consumeStrawberryEffect();
+    });
+
+    // +5 pesos cada que alguien entre al botón de redes sociales
+    const socialCooldowns = {};
+    document.querySelectorAll('.social-reward-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const key = link.dataset.social || 'social';
+        const now = Date.now();
+        if (!socialCooldowns[key] || now - socialCooldowns[key] > 10000) {
+          socialCooldowns[key] = now;
+          addPesos(5);
+        }
+      });
+    });
+
+    // Cheque de 10 pesos cada 5 minutos (300,000 ms)
+    let checkReady = false;
+    setInterval(() => {
+      if (!checkReady) {
+        checkReady = true;
+        rewardCheckBtn.style.display = 'block';
+      }
+    }, 300000);
+
+    rewardCheckBtn.addEventListener('click', () => {
+      if (!checkReady) return;
+      checkReady = false;
+      rewardCheckBtn.style.display = 'none';
+      addPesos(10);
+    });
+
+    // 3. Renderizado de accesorio en el cui de la pantalla (solo 1 a la vez)
+    const petHatLayer = document.getElementById('petHatLayer');
+    const equippedStatus = document.getElementById('equippedStatus');
+    const ownedItemsRow = document.getElementById('ownedItemsRow');
+    const shopHeadGrid = document.getElementById('shopHeadGrid');
+
+    function applyHeadAccessoryToCui() {
+      const accId = economyState.equippedHead;
+      if (!accId) {
+        petHatLayer.setAttribute('opacity', '0');
+        petHatLayer.innerHTML = '';
+        return;
+      }
+
+      petHatLayer.setAttribute('opacity', '1');
+      switch (accId) {
+        case 'crown':
+          petHatLayer.innerHTML = `
+            <polygon points="43,23 47,9 56,17 62,7 68,17 77,9 81,23" fill="#ffd166" stroke="#5c4738" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="52" cy="19" r="1.6" fill="#ff6b8b"/>
+            <circle cx="62" cy="18" r="1.8" fill="#9ec8d5"/>
+            <circle cx="72" cy="19" r="1.6" fill="#74c69d"/>
+          `;
+          break;
+        case 'berry_hat':
+          petHatLayer.innerHTML = `
+            <path d="M 38 24 C 38 10, 84 10, 84 24 Z" fill="#ff6b8b" stroke="#5c4738" stroke-width="2.4"/>
+            <path d="M 61 13 L 55 7 M 61 13 L 67 7" stroke="#74c69d" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="52" cy="18" r="1.4" fill="#fffdf7"/>
+            <circle cx="62" cy="16" r="1.4" fill="#fffdf7"/>
+            <circle cx="72" cy="18" r="1.4" fill="#fffdf7"/>
+          `;
+          break;
+        case 'beret':
+          petHatLayer.innerHTML = `
+            <ellipse cx="62" cy="18" rx="25" ry="9" transform="rotate(-8 62 18)" fill="#e7dec5" stroke="#5c4738" stroke-width="2.4"/>
+            <path d="M 62 9 L 64 5" stroke="#5c4738" stroke-width="2.4" stroke-linecap="round"/>
+          `;
+          break;
+        case 'bunny_ears':
+          petHatLayer.innerHTML = `
+            <ellipse cx="50" cy="11" rx="6" ry="12" transform="rotate(-12 50 11)" fill="#fffdf7" stroke="#5c4738" stroke-width="2.2"/>
+            <ellipse cx="50" cy="12" rx="2.6" ry="7" transform="rotate(-12 50 12)" fill="#ffafcc"/>
+            <ellipse cx="72" cy="11" rx="6" ry="12" transform="rotate(12 72 11)" fill="#fffdf7" stroke="#5c4738" stroke-width="2.2"/>
+            <ellipse cx="72" cy="12" rx="2.6" ry="7" transform="rotate(12 72 12)" fill="#ffafcc"/>
+          `;
+          break;
+        case 'chef_hat':
+          petHatLayer.innerHTML = `
+            <path d="M 45 23 L 45 13 C 42 6, 56 4, 62 9 C 68 4, 82 6, 79 13 L 79 23 Z" fill="#ffffff" stroke="#5c4738" stroke-width="2.3"/>
+            <line x1="45" y1="19" x2="79" y2="19" stroke="#9ec8d5" stroke-width="2.5"/>
+          `;
+          break;
+        case 'cowboy_hat':
+          petHatLayer.innerHTML = `
+            <ellipse cx="62" cy="21" rx="30" ry="5.5" fill="#d4a373" stroke="#5c4738" stroke-width="2.2"/>
+            <path d="M 45 20 L 49 10 Q 62 7 75 10 L 79 20 Z" fill="#d4a373" stroke="#5c4738" stroke-width="2.2"/>
+          `;
+          break;
+        case 'bow_pink':
+          petHatLayer.innerHTML = `
+            <polygon points="62,17 47,10 49,24" fill="#ffafcc" stroke="#5c4738" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="62,17 77,10 75,24" fill="#ffafcc" stroke="#5c4738" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="62" cy="17" r="4" fill="#ff758f" stroke="#5c4738" stroke-width="2"/>
+          `;
+          break;
+        case 'party_hat':
+          petHatLayer.innerHTML = `
+            <polygon points="48,23 62,5 76,23" fill="#cdb4db" stroke="#5c4738" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="62" cy="5" r="3.5" fill="#ffd166" stroke="#5c4738" stroke-width="1.8"/>
+          `;
+          break;
+        case 'halo':
+          petHatLayer.innerHTML = `
+            <ellipse cx="62" cy="11" rx="18" ry="4.5" fill="none" stroke="#ffd166" stroke-width="3.2"/>
+          `;
+          break;
+        case 'berry_headband':
+          petHatLayer.innerHTML = `
+            <path d="M 40 23 Q 62 15 84 23" fill="none" stroke="#74c69d" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="52" cy="18" r="3.5" fill="#ff6b8b" stroke="#5c4738" stroke-width="1.5"/>
+            <circle cx="72" cy="18" r="3.5" fill="#ff6b8b" stroke="#5c4738" stroke-width="1.5"/>
+          `;
+          break;
+        case 'cat_cap':
+          petHatLayer.innerHTML = `
+            <path d="M 41 23 C 41 12, 83 12, 83 23 Z" fill="#c3e0e9" stroke="#5c4738" stroke-width="2.2"/>
+            <polygon points="44,16 42,6 53,13" fill="#c3e0e9" stroke="#5c4738" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="80,16 82,6 71,13" fill="#c3e0e9" stroke="#5c4738" stroke-width="2" stroke-linejoin="round"/>
+          `;
+          break;
+        case 'sky_beret':
+          petHatLayer.innerHTML = `
+            <ellipse cx="62" cy="18" rx="25" ry="9" transform="rotate(6 62 18)" fill="#9ec8d5" stroke="#5c4738" stroke-width="2.3"/>
+            <path d="M 62 9 L 60 5" stroke="#5c4738" stroke-width="2.3" stroke-linecap="round"/>
+          `;
+          break;
+        case 'star_crown':
+          petHatLayer.innerHTML = `
+            <polygon points="44,23 50,11 62,19 74,11 80,23" fill="#ffe5ec" stroke="#5c4738" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="62" cy="11" r="3.2" fill="#ffd166" stroke="#5c4738" stroke-width="1.6"/>
+          `;
+          break;
+        case 'bear_hood':
+          petHatLayer.innerHTML = `
+            <path d="M 40 23 C 40 11, 84 11, 84 23 Z" fill="#e6ccb2" stroke="#5c4738" stroke-width="2.2"/>
+            <circle cx="46" cy="12" r="5" fill="#ddb892" stroke="#5c4738" stroke-width="2"/>
+            <circle cx="78" cy="12" r="5" fill="#ddb892" stroke="#5c4738" stroke-width="2"/>
+          `;
+          break;
+        case 'cloud_tiara':
+          petHatLayer.innerHTML = `
+            <path d="M 42 22 C 39 16, 47 13, 51 16 C 54 10, 68 10, 71 16 C 75 13, 83 16, 80 22 Z" fill="#ffffff" stroke="#5c4738" stroke-width="2.2"/>
+          `;
+          break;
+        default:
+          petHatLayer.setAttribute('opacity', '0');
+          petHatLayer.innerHTML = '';
+      }
+    }
+
+    function toggleHeadAccessory(id) {
+      economyState.equippedHead = economyState.equippedHead === id ? null : id;
+      saveEconomy();
+      updateEconomyUI();
+    }
+
+    function buyHeadAccessory(item) {
+      if (economyState.owned.includes(item.id) || economyState.pesos < item.price) return;
+      economyState.pesos -= item.price;
+      economyState.owned.push(item.id);
+      economyState.equippedHead = item.id; // Solo 1 accesorio equipado a la vez
+      saveEconomy();
+      updateEconomyUI();
+    }
+
+    function renderHeadShopAndEquip() {
+      const currentItem = HEAD_ACCESSORIES.find(x => x.id === economyState.equippedHead);
+      equippedStatus.textContent = currentItem
+        ? `Accesorio actual: ${currentItem.name}`
+        : 'Accesorio actual: Ninguno';
+
+      ownedItemsRow.innerHTML = '';
+      if (economyState.owned.length === 0) {
+        const emptySpan = document.createElement('span');
+        emptySpan.style.fontSize = '0.84rem';
+        emptySpan.textContent = 'Aún no has comprado accesorios de cabeza.';
+        ownedItemsRow.appendChild(emptySpan);
+      } else {
+        economyState.owned.forEach(id => {
+          const item = HEAD_ACCESSORIES.find(x => x.id === id);
+          if (!item) return;
+          const isEquipped = economyState.equippedHead === id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `equip-btn ${isEquipped ? 'active' : ''}`;
+          btn.textContent = isEquipped ? `✓ Puesto: ${item.name}` : item.name;
+          btn.addEventListener('click', () => toggleHeadAccessory(item.id));
+          ownedItemsRow.appendChild(btn);
+        });
+      }
+
+      shopHeadGrid.innerHTML = '';
+      HEAD_ACCESSORIES.forEach(item => {
+        const owned = economyState.owned.includes(item.id);
+        const card = document.createElement('div');
+        card.className = 'shop-item-card';
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'shop-item-name';
+        nameEl.textContent = item.name;
+
+        const priceEl = document.createElement('div');
+        priceEl.className = 'shop-item-price';
+        priceEl.textContent = `${item.price} pesos`;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'buy-btn';
+        btn.textContent = owned ? 'Comprado' : 'Comprar';
+        btn.disabled = owned || economyState.pesos < item.price;
+        btn.addEventListener('click', () => buyHeadAccessory(item));
+
+        card.appendChild(nameEl);
+        card.appendChild(priceEl);
+        card.appendChild(btn);
+        shopHeadGrid.appendChild(card);
+      });
+    }
+
+    loadEconomy();
+    updateEconomyUI();
+
+    // 4. Tablero de dibujo con 16 colores
+    const canvas = document.getElementById('noteCanvas');
+    const ctx = canvas.getContext('2d');
+    const swatches = document.querySelectorAll('.swatch');
+    const penBtn = document.getElementById('penBtn');
+    const eraserBtn = document.getElementById('eraserBtn');
+    const clearCanvasBtn = document.getElementById('clearCanvasBtn');
+    const authorInput = document.getElementById('authorName');
+    const sendNoteBtn = document.getElementById('sendNoteBtn');
+
+    let drawing = false;
+    let currentColor = '#6894a3';
+    let isEraser = false;
+    let hasDrawn = false;
+
+    function fillCanvasWhite() {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      hasDrawn = false;
+    }
+
+    fillCanvasWhite();
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      hasDrawn = true;
+      const pos = getPointerPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getPointerPos(e);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = isEraser ? 18 : 3.5;
+      ctx.strokeStyle = isEraser ? '#ffffff' : currentColor;
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function stopDraw() {
+      if (!drawing) return;
+      drawing = false;
+      ctx.closePath();
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', stopDraw);
+
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', stopDraw);
+
+    swatches.forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        isEraser = false;
+        penBtn.classList.add('active');
+        eraserBtn.classList.remove('active');
+        currentColor = swatch.dataset.color;
+        swatches.forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+      });
+    });
+
+    penBtn.addEventListener('click', () => {
+      isEraser = false;
+      penBtn.classList.add('active');
+      eraserBtn.classList.remove('active');
+    });
+
+    eraserBtn.addEventListener('click', () => {
+      isEraser = true;
+      eraserBtn.classList.add('active');
+      penBtn.classList.remove('active');
+    });
+
+    clearCanvasBtn.addEventListener('click', fillCanvasWhite);
+
+    // 5. Collage ilimitado (+10 pesos cada que se agrega una nota)
+    const STORAGE_KEY = 'tutii_collage_ilimitado_v1';
+    const polaroidGrid = document.getElementById('polaroidGrid');
+    const collageCounter = document.getElementById('collageCounter');
+
+    function loadNotes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveNotes(notes) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+      } catch {
+        alert('El almacenamiento de tu navegador está lleno.');
+      }
+    }
+
+    function renderCollage() {
+      const notes = loadNotes();
+      collageCounter.textContent = `${notes.length} ${notes.length === 1 ? 'nota guardada' : 'notas guardadas'}`;
+      polaroidGrid.innerHTML = '';
+
+      if (notes.length === 0) {
+        const emptyMsg = document.createElement('div');
+        emptyMsg.className = 'collage-empty-msg';
+        emptyMsg.textContent = 'Aún no hay notitas aquí. ¡Dibuja la primera arriba y mira cómo crece el collage hacia abajo!';
+        polaroidGrid.appendChild(emptyMsg);
+        return;
+      }
+
+      notes.forEach(note => {
+        const card = document.createElement('div');
+        card.className = 'polaroid-card';
+
+        const imgBox = document.createElement('div');
+        imgBox.className = 'polaroid-img-box';
+
+        const img = document.createElement('img');
+        img.src = note.image;
+        img.alt = `Nota de ${note.author}`;
+        imgBox.appendChild(img);
+
+        const authorLabel = document.createElement('div');
+        authorLabel.className = 'polaroid-author';
+        authorLabel.textContent = `♡ ${note.author}`;
+
+        card.appendChild(imgBox);
+        card.appendChild(authorLabel);
+        polaroidGrid.appendChild(card);
+      });
+    }
+
+    sendNoteBtn.addEventListener('click', () => {
+      if (!hasDrawn) {
+        alert('¡Dibuja algo en la notita antes de enviarla!');
+        return;
+      }
+
+      const name = authorInput.value.trim() || 'Anónimo';
+      const dataUrl = canvas.toDataURL('image/png');
+      const notes = loadNotes();
+
+      notes.push({
+        author: name,
+        image: dataUrl
+      });
+
+      saveNotes(notes);
+      renderCollage();
+      fillCanvasWhite();
+      authorInput.value = '';
+      addPesos(10); // +10 pesos al agregar una nota en el collage
+    });
+
+    renderCollage();
+
+    // 6. Físicas, expresiones, rastro arcoiris, estrellas cayendo, correr una vuelta y fresas (+5 pesos)
+    const cuiEl = document.getElementById('floatingPet');
+    const cuiBody = document.getElementById('cuiBody');
+    const cuiEyes = document.getElementById('cuiEyes');
+    const cuiBrows = document.getElementById('cuiBrows');
+    const cuiTears = document.getElementById('cuiTears');
+    const cuiNoseMouth = document.getElementById('cuiNoseMouth');
+    const cuiPuffLines = document.getElementById('cuiPuffLines');
+    const cuiSparkles = document.getElementById('cuiSparkles');
+    const cheekL = document.getElementById('cheekL');
+    const cheekR = document.getElementById('cheekR');
+    const strawberryEl = document.getElementById('tinyStrawberry');
+
+    let posX = Math.min(40, window.innerWidth - 108);
+    let posY = 95;
+    let velX = 0.85;
+    let velY = 0.5;
+    let tilt = 0;
+    let spinAngle = 0;
+    let bodyScale = 1;
+
+    let isDraggingCui = false;
+    let wasDraggedCui = false;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+    let lastPointerTime = 0;
+    let shakeEnergy = 0;
+    let throwCount = 0;
+    let throwResetTimer = 0;
+
+    let currentMood = 'normal';
+    let moodTimer = 0;
+    let randomEventCooldown = 260;
+    let breezePhase = 0;
+
+    let strawberryPower = 'none';
+    let powerTimer = 0;
+    let lapAngle = 0;
+    let starSpawnTick = 0;
+    let trailSpawnTick = 0;
+
+    let strawberryActive = false;
+    let strawberryX = 0;
+    let strawberryY = 0;
+    let strawberryLife = 0;
+    let nextStrawberryDelay = 720;
+
+    const rainbowColors = ['#ffd6e0', '#ffecd2', '#d8f3dc', '#cdeac0', '#bee9e8', '#e2cfea'];
+    const trailPalette = ['#ff6b8b', '#ffd166', '#74c69d', '#9ec8d5', '#cdb4db', '#f8961e'];
+
+    function resetBodyAppearance() {
+      cuiBody.setAttribute('fill', '#fff8ec');
+      cuiEl.classList.remove('power-glow');
+      bodyScale = 1;
+    }
+
+    function spawnRainbowTrailDot(x, y) {
+      const dot = document.createElement('div');
+      dot.className = 'trail-dot';
+      const color = trailPalette[Math.floor(Math.random() * trailPalette.length)];
+      dot.style.backgroundColor = color;
+      dot.style.left = `${x}px`;
+      dot.style.top = `${y}px`;
+      document.body.appendChild(dot);
+
+      requestAnimationFrame(() => {
+        dot.style.transform = 'scale(0.2)';
+        dot.style.opacity = '0';
+      });
+
+      setTimeout(() => {
+        dot.remove();
+      }, 360);
+    }
+
+    function spawnFallingStar() {
+      const star = document.createElement('div');
+      star.className = 'falling-star';
+      star.textContent = Math.random() < 0.5 ? '✦' : '★';
+      star.style.left = `${Math.random() * Math.max(20, window.innerWidth - 30)}px`;
+      document.body.appendChild(star);
+
+      setTimeout(() => {
+        star.remove();
+      }, 1550);
+    }
+
+    function applyCuiExpression(mood) {
+      currentMood = mood;
+      cuiBrows.setAttribute('opacity', '0');
+      cuiTears.setAttribute('opacity', '0');
+      cuiPuffLines.setAttribute('opacity', '0');
+      cuiSparkles.setAttribute('opacity', strawberryPower === 'shine' ? '1' : '0');
+      cheekL.setAttribute('fill', '#ff9ebb');
+      cheekR.setAttribute('fill', '#ff9ebb');
+      cheekL.setAttribute('opacity', '0.65');
+      cheekR.setAttribute('opacity', '0.65');
+
+      if (mood === 'laugh_open') {
+        cheekL.setAttribute('fill', '#ff758f');
+        cheekR.setAttribute('fill', '#ff758f');
+        cheekL.setAttribute('opacity', '0.95');
+        cheekR.setAttribute('opacity', '0.95');
+        cuiEyes.innerHTML = `
+          <path d="M 48 39 L 64 46 L 48 53" fill="none" stroke="#2b2623" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 93 39 L 77 46 L 93 53" fill="none" stroke="#2b2623" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+        cuiNoseMouth.innerHTML = `
+          <ellipse cx="71" cy="52" rx="3.8" ry="2.6" fill="#f4978e" stroke="#5c4738" stroke-width="1.6"/>
+          <path d="M 63 57 Q 71 55 79 57 Q 78 72 71 72 Q 64 72 63 57 Z" fill="#2b2623"/>
+        `;
+      } else if (mood === 'smirk_sparkle') {
+        cuiBrows.setAttribute('opacity', '1');
+        cuiBrows.innerHTML = `
+          <path d="M 48 33 Q 57 29 65 34" fill="none" stroke="#9c6644" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M 76 34 Q 84 29 93 33" fill="none" stroke="#9c6644" stroke-width="2.8" stroke-linecap="round"/>
+        `;
+        cuiEyes.innerHTML = `
+          <circle cx="57" cy="46" r="11.2" fill="#2b2623"/>
+          <circle cx="53" cy="42" r="4.2" fill="#ffffff"/>
+          <circle cx="60.5" cy="49.5" r="2" fill="#ffffff"/>
+          <circle cx="84" cy="46" r="11.2" fill="#2b2623"/>
+          <circle cx="80" cy="42" r="4.2" fill="#ffffff"/>
+          <circle cx="87.5" cy="49.5" r="2" fill="#ffffff"/>
+        `;
+        cuiNoseMouth.innerHTML = `
+          <ellipse cx="71" cy="54" rx="4" ry="2.8" fill="#f4978e" stroke="#5c4738" stroke-width="1.7"/>
+          <path d="M 63 64 Q 74 66 78 58" fill="none" stroke="#9c6644" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 74 58 L 79 58 L 78 62" fill="none" stroke="#9c6644" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+      } else if (mood === 'drool') {
+        cuiEyes.innerHTML = `
+          <circle cx="57" cy="45" r="11" fill="#2b2623"/>
+          <circle cx="53" cy="41" r="4.2" fill="#ffffff"/>
+          <circle cx="60.5" cy="48.5" r="1.9" fill="#ffffff"/>
+          <circle cx="84" cy="45" r="11" fill="#2b2623"/>
+          <circle cx="80" cy="41" r="4.2" fill="#ffffff"/>
+          <circle cx="87.5" cy="48.5" r="1.9" fill="#ffffff"/>
+        `;
+        cuiNoseMouth.innerHTML = `
+          <ellipse cx="71" cy="53" rx="3.8" ry="2.6" fill="#f4978e" stroke="#5c4738" stroke-width="1.6"/>
+          <path d="M 62 59 Q 71 64 81 60 Q 80 67 71 66 Q 64 65 62 59 Z" fill="#5c4738"/>
+          <path d="M 74 62 L 74 71 Q 74 74 77 74 Q 79 74 79 71 L 79 62 Z" fill="#8ecae6" stroke="#457b9d" stroke-width="1.3"/>
+        `;
+      } else if (mood === 'kiss_pout') {
+        cheekL.setAttribute('fill', '#ff4d6d');
+        cheekR.setAttribute('fill', '#ff4d6d');
+        cheekL.setAttribute('opacity', '0.9');
+        cheekR.setAttribute('opacity', '0.9');
+        cuiEyes.innerHTML = `
+          <path d="M 48 40 L 64 46.5 L 48 53" fill="none" stroke="#2b2623" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 93 40 L 77 46.5 L 93 53" fill="none" stroke="#2b2623" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+        cuiNoseMouth.innerHTML = `
+          <ellipse cx="71" cy="52" rx="3.6" ry="2.4" fill="#f4978e" stroke="#5c4738" stroke-width="1.6"/>
+          <path d="M 70 56 C 76 56, 76 61, 71 61 C 77 61, 77 67, 70 67" fill="none" stroke="#2b2623" stroke-width="3.2" stroke-linecap="round"/>
+        `;
+      } else if (mood === 'wink_v') {
+        cuiEyes.innerHTML = `
+          <circle cx="57" cy="46" r="10.8" fill="#2b2623"/>
+          <circle cx="53.5" cy="42.5" r="4" fill="#ffffff"/>
+          <circle cx="60" cy="49" r="1.8" fill="#ffffff"/>
+          <path d="M 92 38 L 76 46 L 92 52" fill="none" stroke="#2b2623" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+        cuiNoseMouth.innerHTML = `
+          <ellipse cx="71" cy="53" rx="3.8" ry="2.6" fill="#f4978e" stroke="#5c4738" stroke-width="1.6"/>
+          <path d="M 65 59 L 71 67 L 77 59" fill="none" stroke="#2b2623" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+      } else if (mood === 'dance') {
+        cheekL.setAttribute('opacity', '0.9');
+        cheekR.setAttribute('opacity', '0.9');
+        cuiEyes.innerHTML = `
+          <path d="M 47 48 Q 57 36 67 48" fill="none" stroke="#2b2623" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M 74 48 Q 84 36 94 48" fill="none" stroke="#2b2623" stroke-width="3.6" stroke-linecap="round"/>
+        `;
+        cuiNoseMouth.innerHTML = `
+          <ellipse cx="71" cy="54" rx="4.2" ry="3" fill="#f4978e" stroke="#5c4738" stroke-width="1.8"/>
+          <path d="M 65 59 Q 71 66 77 59" fill="none" stroke="#5c4738" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+      } else if (mood === 'strong') {
+        cuiBrows.setAttribute('opacity', '1');
+        cuiBrows.innerHTML = `
+          <line x1="47" y1="33" x2="65" y2="38" stroke="#5c4738" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="94" y1="33" x2="76" y2="38" stroke="#5c4738" stroke-width="3.2" stroke-linecap="round"/>
+        `;
+        cuiEyes.innerHTML = `
+          <circle cx="57" cy="46" r="10.8" fill="#2b2623"/>
+          <circle cx="53.5" cy="42.5" r="4" fill="#ffffff"/>
+          <circle cx="84" cy="46" r="10.8" fill="#2b2623"/>
+          <circle cx="80.5" cy="42.5" r="4" fill="#ffffff"/>
+        `;
+        cuiNoseMouth.innerHTML = `
+          <ellipse cx="71" cy="54" rx="4.2" ry="3" fill="#f4978e" stroke="#5c4738" stroke-width="1.8"/>
+          <path d="M 64 60 Q 71 67 78 60" fill="none" stroke="#5c4738" stroke-width="2.8" stroke-linecap="round"/>
+        `;
+      } else if (mood === 'dizzy') {
+        cuiEyes.innerHTML = `
+          <circle cx="57" cy="46" r="10.5" fill="#fff8ec" stroke="#2b2623" stroke-width="2.5"/>
+          <path d="M 57 46 m -4.5 0 a 4.5 4.5 0 1 0 4.5 -4.5 a 2.4 2.4 0 1 1 -2.4 2.4" fill="none" stroke="#2b2623" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="84" cy="46" r="10.5" fill="#fff8ec" stroke="#2b2623" stroke-width="2.5"/>
+          <path d="M 84 46 m -4.5 0 a 4.5 4.5 0 1 0 4.5 -4.5 a 2.4 2.4 0 1 1 -2.4 2.4" fill="none" stroke="#2b2623" stroke-width="2.1" stroke-linecap="round"/>
+        `;
+        cuiNoseMouth.innerHTML = `
+          <ellipse cx="71" cy="54" rx="4.2" ry="3" fill="#f4978e" stroke="#5c4738" stroke-width="1.8"/>
+          <path d="M 64 61 Q 67.5 58 71 61 T 78 61" fill="none" stroke="#5c4738" stroke-width="2.3" stroke-linecap="round"/>
+        `;
+      } else if (mood === 'angry') {
+        cuiBrows.setAttribute('opacity', '1');
+        cuiBrows.innerHTML = `
+          <line x1="47" y1="34" x2="65" y2="39" stroke="#5c4738" stroke-width="3" stroke-linecap="round"/>
+          <line x1="94" y1="34" x2="76" y2="39" stroke="#5c4738" stroke-width="3" stroke-linecap="round"/>
+        `;
+        cuiEyes.innerHTML = `
+          <circle cx="57" cy="47" r="10" fill="#2b2623"/>
+          <circle cx="54" cy="44" r="3.2" fill="#ffffff"/>
+          <circle cx="84" cy="47" r="10" fill="#2b2623"/>
+          <circle cx="81" cy="44" r="3.2" fill="#ffffff"/>
+        `;
+        cuiNoseMouth.innerHTML = `
+          <ellipse cx="71" cy="54" rx="4.2" ry="3" fill="#f4978e" stroke="#5c4738" stroke-width="1.8"/>
+          <path d="M 65 63 Q 71 58 77 63" fill="none" stroke="#5c4738" stroke-width="2.4" stroke-linecap="round"/>
+        `;
+      } else if (mood === 'crying') {
+        cuiTears.setAttribute('opacity', '1');
+        cuiEyes.innerHTML = `
+          <circle cx="57" cy="47" r="10.5" fill="#2b2623"/>
+          <circle cx="54" cy="44" r="3.6" fill="#ffffff"/>
+          <circle cx="84" cy="47" r="10.5" fill="#2b2623"/>
+          <circle cx="81" cy="44" r="3.6" fill="#ffffff"/>
+        `;
+        cuiNoseMouth.innerHTML = `
+          <ellipse cx="71" cy="54" rx="4.2" ry="3" fill="#f4978e" stroke="#5c4738" stroke-width="1.8"/>
+          <path d="M 65 64 Q 71 58 77 64" fill="none" stroke="#5c4738" stroke-width="2.4" stroke-linecap="round"/>
+        `;
+      } else if (mood === 'puff') {
+        cuiPuffLines.setAttribute('opacity', '1');
+        cuiEyes.innerHTML = `
+          <circle cx="57" cy="46" r="10.5" fill="#2b2623"/>
+          <circle cx="53.5" cy="42.5" r="3.8" fill="#ffffff"/>
+          <circle cx="84" cy="46" r="10.5" fill="#2b2623"/>
+          <circle cx="80.5" cy="42.5" r="3.8" fill="#ffffff"/>
+        `;
+        cuiNoseMouth.innerHTML = `
+          <ellipse cx="71" cy="54" rx="4.2" ry="3" fill="#f4978e" stroke="#5c4738" stroke-width="1.8"/>
+          <circle cx="64" cy="59" r="3.4" fill="#ffccd5" stroke="#5c4738" stroke-width="1.8"/>
+        `;
+      } else {
+        cuiEyes.innerHTML = `
+          <circle cx="57" cy="46" r="10.5" fill="#2b2623"/>
+          <circle cx="53.5" cy="42.5" r="3.8" fill="#ffffff"/>
+          <circle cx="60" cy="49" r="1.8" fill="#ffffff"/>
+          <circle cx="84" cy="46" r="10.5" fill="#2b2623"/>
+          <circle cx="80.5" cy="42.5" r="3.8" fill="#ffffff"/>
+          <circle cx="87" cy="49" r="1.8" fill="#ffffff"/>
+        `;
+        cuiNoseMouth.innerHTML = `
+          <ellipse cx="71" cy="54" rx="4.2" ry="3" fill="#f4978e" stroke="#5c4738" stroke-width="1.8"/>
+          <path d="M 71 57 Q 67 62 63 60 M 71 57 Q 75 62 79 60" fill="none" stroke="#5c4738" stroke-width="2.2" stroke-linecap="round"/>
+        `;
+      }
+    }
+
+    function setMood(mood, frames) {
+      moodTimer = frames;
+      applyCuiExpression(mood);
+    }
+
+    function triggerDizzySpin() {
+      spinAngle = 0;
+      velX += (Math.random() - 0.5) * 4.5;
+      velY += (Math.random() - 0.5) * 4.5;
+      setMood('dizzy', 165);
+    }
+
+    function triggerBlowImpulse() {
+      const dirX = Math.random() < 0.5 ? -1 : 1;
+      const dirY = (Math.random() - 0.5) * 1.4;
+      velX = dirX * (2.6 + Math.random() * 1.8);
+      velY = dirY * 2.4;
+      setMood('puff', 95);
+    }
+
+    function spawnRareStrawberry() {
+      const margin = 48;
+      strawberryX = margin + Math.random() * Math.max(40, window.innerWidth - margin * 2);
+      strawberryY = margin + Math.random() * Math.max(40, window.innerHeight - margin * 2);
+      strawberryEl.style.left = `${strawberryX}px`;
+      strawberryEl.style.top = `${strawberryY}px`;
+      strawberryEl.style.display = 'block';
+      strawberryActive = true;
+      strawberryLife = 420;
+    }
+
+    function hideStrawberry() {
+      strawberryActive = false;
+      strawberryEl.style.display = 'none';
+      nextStrawberryDelay = 1200 + Math.floor(Math.random() * 1100);
+    }
+
+    function consumeStrawberryEffect() {
+      const powers = ['shine', 'spin', 'strong', 'dance', 'rainbow', 'rainbow_trail', 'falling_stars', 'lap_run'];
+      const chosen = powers[Math.floor(Math.random() * powers.length)];
+      strawberryPower = chosen;
+      powerTimer = 210;
+      lapAngle = 0;
+
+      if (chosen === 'shine') {
+        setMood('smirk_sparkle', 210);
+      } else if (chosen === 'spin') {
+        spinAngle = 0;
+        velX = (Math.random() < 0.5 ? -1 : 1) * 3.2;
+        velY = (Math.random() < 0.5 ? -1 : 1) * 2.5;
+        setMood('wink_v', 210);
+      } else if (chosen === 'strong') {
+        bodyScale = 1.24;
+        setMood('strong', 210);
+      } else if (chosen === 'dance') {
+        setMood('dance', 210);
+      } else if (chosen === 'rainbow') {
+        setMood('laugh_open', 210);
+      } else if (chosen === 'rainbow_trail') {
+        setMood('wink_v', 210);
+      } else if (chosen === 'falling_stars') {
+        setMood('smirk_sparkle', 210);
+      } else if (chosen === 'lap_run') {
+        setMood('laugh_open', 210);
+      }
+    }
+
+    function eatStrawberry() {
+      if (!strawberryActive) return;
+      hideStrawberry();
+      addPesos(5); // +5 pesos cada que el cui coma una fresa
+      consumeStrawberryEffect();
+    }
+
+    function checkStrawberryCollision() {
+      if (!strawberryActive) return;
+      const cuiCenterX = posX + (cuiEl.offsetWidth || 96) / 2;
+      const cuiCenterY = posY + (cuiEl.offsetHeight || 88) / 2;
+      const berryCenterX = strawberryX + 17;
+      const berryCenterY = strawberryY + 19;
+      const dist = Math.hypot(cuiCenterX - berryCenterX, cuiCenterY - berryCenterY);
+      if (dist < 56) {
+        eatStrawberry();
+      }
+    }
+
+    strawberryEl.addEventListener('click', () => {
+      posX = Math.max(0, Math.min(window.innerWidth - 96, strawberryX - 30));
+      posY = Math.max(0, Math.min(window.innerHeight - 88, strawberryY - 24));
+      eatStrawberry();
+    });
+
+    function getPt(e) {
+      if (e.touches && e.touches.length > 0) {
+        return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+      if (e.changedTouches && e.changedTouches.length > 0) {
+        return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+      }
+      return { x: e.clientX, y: e.clientY };
+    }
+
+    cuiEl.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      isDraggingCui = true;
+      wasDraggedCui = false;
+      shakeEnergy = 0;
+      const pt = getPt(e);
+      dragOffsetX = pt.x - posX;
+      dragOffsetY = pt.y - posY;
+      lastPointerX = pt.x;
+      lastPointerY = pt.y;
+      lastPointerTime = performance.now();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDraggingCui) return;
+      const pt = getPt(e);
+      const now = performance.now();
+      const dt = Math.max(8, now - lastPointerTime);
+      const dx = pt.x - lastPointerX;
+      const dy = pt.y - lastPointerY;
+
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
+        wasDraggedCui = true;
+      }
+
+      const speed = Math.hypot(dx, dy) / dt;
+      shakeEnergy += speed * 14;
+      if (shakeEnergy > 28) {
+        triggerDizzySpin();
+        shakeEnergy = 0;
+      }
+
+      velX = Math.max(-13, Math.min(13, (dx / dt) * 11));
+      velY = Math.max(-13, Math.min(13, (dy / dt) * 11));
+
+      posX = pt.x - dragOffsetX;
+      posY = pt.y - dragOffsetY;
+
+      lastPointerX = pt.x;
+      lastPointerY = pt.y;
+      lastPointerTime = now;
+      checkStrawberryCollision();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDraggingCui) return;
+      isDraggingCui = false;
+      const launchSpeed = Math.hypot(velX, velY);
+
+      if (!wasDraggedCui) {
+        const tapMoods = ['wink_v', 'smirk_sparkle', 'kiss_pout', 'laugh_open', 'drool'];
+        const chosenTap = tapMoods[Math.floor(Math.random() * tapMoods.length)];
+        setMood(chosenTap, 85);
+        velY -= 2.2;
+      } else if (launchSpeed > 6.5) {
+        throwCount++;
+        throwResetTimer = 240;
+        if (throwCount >= 2) {
+          setMood('crying', 180);
+          throwCount = 0;
+        } else {
+          setMood('angry', 110);
+        }
+      }
+    });
+
+    cuiEl.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      isDraggingCui = true;
+      wasDraggedCui = false;
+      shakeEnergy = 0;
+      const pt = getPt(e);
+      dragOffsetX = pt.x - posX;
+      dragOffsetY = pt.y - posY;
+      lastPointerX = pt.x;
+      lastPointerY = pt.y;
+      lastPointerTime = performance.now();
+    }, { passive: false });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isDraggingCui) return;
+      const pt = getPt(e);
+      const now = performance.now();
+      const dt = Math.max(8, now - lastPointerTime);
+      const dx = pt.x - lastPointerX;
+      const dy = pt.y - lastPointerY;
+
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
+        wasDraggedCui = true;
+      }
+
+      const speed = Math.hypot(dx, dy) / dt;
+      shakeEnergy += speed * 14;
+      if (shakeEnergy > 28) {
+        triggerDizzySpin();
+        shakeEnergy = 0;
+      }
+
+      velX = Math.max(-13, Math.min(13, (dx / dt) * 11));
+      velY = Math.max(-13, Math.min(13, (dy / dt) * 11));
+
+      posX = pt.x - dragOffsetX;
+      posY = pt.y - dragOffsetY;
+
+      lastPointerX = pt.x;
+      lastPointerY = pt.y;
+      lastPointerTime = now;
+      checkStrawberryCollision();
+    }, { passive: false });
+
+    window.addEventListener('touchend', () => {
+      if (!isDraggingCui) return;
+      isDraggingCui = false;
+      const launchSpeed = Math.hypot(velX, velY);
+
+      if (!wasDraggedCui) {
+        const tapMoods = ['wink_v', 'smirk_sparkle', 'kiss_pout', 'laugh_open', 'drool'];
+        const chosenTap = tapMoods[Math.floor(Math.random() * tapMoods.length)];
+        setMood(chosenTap, 85);
+        velY -= 2.2;
+      } else if (launchSpeed > 6.5) {
+        throwCount++;
+        throwResetTimer = 240;
+        if (throwCount >= 2) {
+          setMood('crying', 180);
+          throwCount = 0;
+        } else {
+          setMood('angry', 110);
+        }
+      }
+    });
+
+    let lastAccel = null;
+    window.addEventListener('devicemotion', (e) => {
+      const acc = e.accelerationIncludingGravity;
+      if (!acc || acc.x === null) return;
+      if (lastAccel) {
+        const delta = Math.abs(acc.x - lastAccel.x) + Math.abs(acc.y - lastAccel.y) + Math.abs(acc.z - lastAccel.z);
+        if (delta > 28) {
+          triggerDizzySpin();
+        }
+      }
+      lastAccel = { x: acc.x, y: acc.y, z: acc.z };
+    });
+
+    function updateCuiPhysics() {
+      breezePhase += 0.025;
+      shakeEnergy = Math.max(0, shakeEnergy - 0.6);
+
+      if (throwResetTimer > 0) {
+        throwResetTimer--;
+        if (throwResetTimer === 0) throwCount = 0;
+      }
+
+      if (!strawberryActive) {
+        nextStrawberryDelay--;
+        if (nextStrawberryDelay <= 0) {
+          spawnRareStrawberry();
+        }
+      } else {
+        strawberryLife--;
+        strawberryEl.style.transform = `translateY(${Math.sin(breezePhase * 3) * 3}px)`;
+        if (strawberryLife <= 0) {
+          hideStrawberry();
+        }
+      }
+
+      const petW = (cuiEl.offsetWidth || 96) * bodyScale;
+      const petH = (cuiEl.offsetHeight || 88) * bodyScale;
+      const maxX = Math.max(0, window.innerWidth - petW);
+      const maxY = Math.max(0, window.innerHeight - petH);
+
+      if (powerTimer > 0) {
+        powerTimer--;
+        if (strawberryPower === 'shine') {
+          cuiEl.classList.add('power-glow');
+          cuiSparkles.setAttribute('opacity', '1');
+        } else if (strawberryPower === 'rainbow') {
+          const colorIdx = Math.floor(breezePhase * 4) % rainbowColors.length;
+          cuiBody.setAttribute('fill', rainbowColors[colorIdx]);
+        } else if (strawberryPower === 'spin') {
+          spinAngle += 12;
+        } else if (strawberryPower === 'dance') {
+          velX = Math.sin(breezePhase * 5) * 1.6;
+          velY = Math.cos(breezePhase * 8) * 1.4;
+        } else if (strawberryPower === 'rainbow_trail') {
+          trailSpawnTick++;
+          if (trailSpawnTick % 2 === 0) {
+            spawnRainbowTrailDot(posX + petW * 0.45, posY + petH * 0.65);
+          }
+        } else if (strawberryPower === 'falling_stars') {
+          starSpawnTick++;
+          if (starSpawnTick % 8 === 0) {
+            spawnFallingStar();
+          }
+        } else if (strawberryPower === 'lap_run') {
+          lapAngle += 0.055;
+          const centerX = maxX * 0.5;
+          const centerY = maxY * 0.5;
+          const radiusX = Math.max(30, maxX * 0.42);
+          const radiusY = Math.max(30, maxY * 0.38);
+          posX = centerX + Math.cos(lapAngle) * radiusX;
+          posY = centerY + Math.sin(lapAngle) * radiusY;
+          velX = -Math.sin(lapAngle) * 5;
+          velY = Math.cos(lapAngle) * 5;
+        }
+
+        if (powerTimer === 0) {
+          strawberryPower = 'none';
+          resetBodyAppearance();
+          cuiSparkles.setAttribute('opacity', '0');
+        }
+      }
+
+      if (!isDraggingCui) {
+        if (moodTimer <= 0 && strawberryPower === 'none') {
+          randomEventCooldown--;
+          if (randomEventCooldown <= 0) {
+            randomEventCooldown = 280 + Math.floor(Math.random() * 240);
+            const roll = Math.random();
+            if (roll < 0.25) {
+              triggerBlowImpulse();
+            } else if (roll < 0.48) {
+              setMood('dance', 135);
+            } else if (roll < 0.66) {
+              setMood('laugh_open', 100);
+            } else if (roll < 0.82) {
+              setMood('smirk_sparkle', 105);
+            } else if (roll < 0.92) {
+              setMood('angry', 100);
+            } else {
+              triggerDizzySpin();
+            }
+          }
+        }
+
+        if (strawberryPower !== 'lap_run') {
+          const gentleBreezeX = Math.cos(breezePhase * 0.8) * 0.028;
+          const gentleBreezeY = Math.sin(breezePhase * 1.15) * 0.028;
+          velX += gentleBreezeX;
+          velY += gentleBreezeY;
+
+          if (currentMood === 'dizzy') {
+            velX += Math.sin(breezePhase * 11) * 0.18;
+            velY += Math.cos(breezePhase * 9) * 0.18;
+            spinAngle += 7.5;
+          } else if (strawberryPower !== 'spin') {
+            spinAngle *= 0.85;
+          }
+
+          const speedNow = Math.hypot(velX, velY);
+          const maxSpeed = currentMood === 'puff' ? 5.6 : (currentMood === 'dizzy' ? 5.2 : 8.5);
+          if (speedNow > maxSpeed) {
+            velX = (velX / speedNow) * maxSpeed;
+            velY = (velY / speedNow) * maxSpeed;
+          }
+
+          velX *= 0.991;
+          velY *= 0.991;
+
+          posX += velX;
+          posY += velY;
+        }
+
+        let hitWall = false;
+        if (posX <= 0) {
+          posX = 0;
+          velX = Math.abs(velX) * 0.92;
+          hitWall = true;
+        } else if (posX >= maxX) {
+          posX = maxX;
+          velX = -Math.abs(velX) * 0.92;
+          hitWall = true;
+        }
+
+        if (posY <= 0) {
+          posY = 0;
+          velY = Math.abs(velY) * 0.92;
+          hitWall = true;
+        } else if (posY >= maxY) {
+          posY = maxY;
+          velY = -Math.abs(velY) * 0.92;
+          hitWall = true;
+        }
+
+        if (hitWall && Math.hypot(velX, velY) > 5.5 && moodTimer <= 0) {
+          setMood('wink_v', 60);
+        }
+
+        checkStrawberryCollision();
+      } else {
+        spinAngle = 0;
+        posX = Math.max(0, Math.min(posX, maxX));
+        posY = Math.max(0, Math.min(posY, maxY));
+      }
+
+      if (moodTimer > 0) {
+        moodTimer--;
+        if (moodTimer === 0) {
+          applyCuiExpression('normal');
+        }
+      }
+
+      if (currentMood === 'dance' || strawberryPower === 'dance') {
+        tilt = Math.sin(breezePhase * 14) * 16;
+      } else if (currentMood === 'dizzy' || strawberryPower === 'spin') {
+        tilt = spinAngle;
+      } else {
+        tilt = velX * 4 + Math.sin(breezePhase) * 2.5;
+      }
+
+      const facingScaleX = (velX < -0.25 ? -1 : 1) * bodyScale;
+      const danceHopY = (currentMood === 'dance' || strawberryPower === 'dance')
+        ? Math.abs(Math.sin(breezePhase * 10)) * -10
+        : 0;
+
+      cuiEl.style.left = `${posX}px`;
+      cuiEl.style.top = `${posY + danceHopY}px`;
+      cuiEl.style.transform = `rotate(${tilt}deg) scaleX(${facingScaleX}) scaleY(${bodyScale})`;
+
+      requestAnimationFrame(updateCuiPhysics);
+    }
+
+    requestAnimationFrame(updateCuiPhysics);
+  </script>
+</body>
+</html>

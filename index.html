@@ -393,11 +393,16 @@
       padding: 10px;
       text-align: center;
       box-shadow: 0 4px 0 var(--beige-claro);
+      transition: transform 0.15s ease;
+    }
+
+    .kinnie-card:hover {
+      transform: translateY(-3px);
     }
 
     .kinnie-card img {
       width: 100%;
-      height: 140px;
+      height: 135px;
       object-fit: cover;
       border-radius: 12px;
       border: 2px dashed var(--azul-cielo);
@@ -407,7 +412,7 @@
     .kinnie-card h3 {
       font-family: 'Fredoka', sans-serif;
       color: var(--azul-oscuro);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
     .kinnie-card span {
@@ -576,9 +581,14 @@
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
-    .send-note-btn:hover {
+    .send-note-btn:hover:not(:disabled) {
       background-color: var(--azul-oscuro);
       transform: translateY(-2px);
+    }
+
+    .send-note-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
     }
 
     .collage-section {
@@ -604,6 +614,12 @@
       font-size: 1.25rem;
     }
 
+    .collage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .collage-count {
       background-color: var(--beige-claro);
       border: 2px solid var(--beige-dorado);
@@ -611,6 +627,23 @@
       border-radius: 14px;
       font-family: 'Fredoka', sans-serif;
       font-size: 0.82rem;
+    }
+
+    .refresh-collage-btn {
+      background-color: var(--crema-fondo);
+      border: 2px solid var(--beige-dorado);
+      color: var(--azul-oscuro);
+      border-radius: 14px;
+      padding: 3px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .refresh-collage-btn:hover {
+      background-color: var(--azul-cielo);
+      color: #ffffff;
+      border-color: var(--azul-oscuro);
     }
 
     .polaroid-grid {
@@ -1113,7 +1146,7 @@
     <div id="view-inicio" class="tab-view active">
       <section class="hero-section">
         <div class="bio-bubble">
-          ¡Hola! Bienvenida/o a mi perfil, aqui puedes conocerme un poco mas y encontrarme en mis distintas redes sociales. Espero que te guste mi perfil y te quedes un ratito por aqui 
+          ¡Hola! Bienvenido a mi espacio personal ♡ Aquí puedes escribir una pequeña presentación sobre ti, tus pronombres, edad o lo que más te guste hacer.
         </div>
         <div class="avatar-square">
           <img src="https://i.pinimg.com/736x/79/4e/f4/794ef444d2bb01a5c6a6fdd66464a51c.jpg" alt="Mi Avatar">
@@ -1147,8 +1180,8 @@
         <div>
           <div class="header-box">Sobre mi</div>
           <div class="cloud-note">
-            No se que poner aqui...<br>
-        
+            me gusta<br>
+            Pronombres: Ella
           </div>
         </div>
 
@@ -1190,31 +1223,67 @@
       </section>
     </div>
 
-    <!-- ==================== PESTAÑA 2: KINNIES ==================== -->
+    <!-- ==================== PESTAÑA 2: KINNIES (9 ZONAS) ==================== -->
     <div id="view-kinnies" class="tab-view">
       <div class="kinnies-container">
         <div class="kinnies-banner">
           <h2>🧁 Mis Kinnies</h2>
-          <p style="font-size: 0.88rem; margin-top: 4px;">Personajes con los que me identifico ♡</p>
+          <p style="font-size: 0.88rem; margin-top: 4px;">Personajes con los que me identifico ♡ </p>
         </div>
 
         <div class="kinnies-grid">
           <div class="kinnie-card">
-            <img src="https://i.pinimg.com/736x/08/5c/62/085c6204d2829a0b7f4082246c9b612e.jpg" alt="Kinnie 1">
+            <img src="https://i.pinimg.com/736x/88/84/cb/8884cbe498a1782a4e343567df5b7cb9.jpg" alt="Kinnie 1">
             <h3>Marinette</h3>
             <span>Miracolous</span>
           </div>
 
           <div class="kinnie-card">
-            <img src="https://i.pinimg.com/736x/8e/e9/9b/8ee99b385543f0753e975dd8098d543a.jpg" alt="Kinnie 2">
+            <img src="https://i.pinimg.com/736x/7b/76/1d/7b761df306ac015385ae0a1376e5bf55.jpg" alt="Kinnie 2">
+            <h3>Sua</h3>
+            <span>Alien stage</span>
+          </div>
+
+          <div class="kinnie-card">
+            <img src="https://i.pinimg.com/736x/1f/2b/28/1f2b28d9d3bab33a7dab45772ac47b88.jpg" alt="Kinnie 3">
             <h3>Madoka</h3>
             <span>Madoka magica</span>
           </div>
 
           <div class="kinnie-card">
-            <img src="https://i.pinimg.com/736x/d1/fe/3f/d1fe3fe9fb026d887d8fa6cb1ce999c8.jpg" alt="Kinnie 3">
-            <h3>Sua</h3>
-            <span>Alien stage</span>
+            <img src="https://i.pinimg.com/736x/1e/08/d4/1e08d4ee787fabeeee4f5fd260b6483e.jpg" alt="Kinnie 4">
+            <h3>Sayaka</h3>
+            <span>Madoka magica</span>
+          </div>
+
+          <div class="kinnie-card">
+            <img src="https://i.pinimg.com/736x/59/e8/b6/59e8b66977255dc52fd925228a5cf86e.jpg" alt="Kinnie 5">
+            <h3>Perla</h3>
+            <span>Stiven universe</span>
+          </div>
+
+          <div class="kinnie-card">
+            <img src="https://i.pinimg.com/736x/01/87/dc/0187dcbe414c67a36feb67610bdfe94c.jpg" alt="Kinnie 6">
+            <h3>Stolas (NO EL DE LA TERCERA TEMPORADA)</h3>
+            <span>Helluva boss temp 1-2</span>
+          </div>
+
+          <div class="kinnie-card">
+            <img src="https://i.pinimg.com/736x/22/27/38/222738cf6932349639ae6b448bf11378.jpg" alt="Kinnie 7">
+            <h3>Kana</h3>
+            <span>Oshi no ko</span>
+          </div>
+
+          <div class="kinnie-card">
+            <img src="https://i.pinimg.com/736x/9b/3d/cf/9b3dcfad7b9c2fee4bbd01adc2bb8c0d.jpg" alt="Kinnie 8">
+            <h3>Pomni</h3>
+            <span>TADC</span>
+          </div>
+
+          <div class="kinnie-card">
+            <img src="https://i.pinimg.com/736x/e2/7e/40/e27e40a9b7a8ad045dbe0e1942ed580c.jpg" alt="Kinnie 9">
+            <h3>Nana komatsu</h3>
+            <span>Nana</span>
           </div>
         </div>
       </div>
@@ -1225,7 +1294,7 @@
       <div class="notes-game-container">
         <div class="draw-box">
           <h2>✎ Dibuja una notita</h2>
-          <p class="draw-hint">Pon tu nombre, elige un color y dibuja lo que quieras para sumarlo al collage (+10 pesos).</p>
+          <p class="draw-hint">Pon tu nombre, elige un color y dibuja lo que quieras para sumarlo al collage que podra ver todo el mundo!.</p>
 
           <div class="name-input-row">
             <label for="authorName">Tu nombre o apodo:</label>
@@ -1275,7 +1344,12 @@
         <div class="collage-section">
           <div class="collage-header">
             <h3>✧ Collage de notitas</h3>
-            <span class="collage-count" id="collageCounter">0 notas guardadas</span>
+            <div class="collage-actions">
+              <button type="button" class="refresh-collage-btn" id="refreshCollageBtn" title="Actualizar notas">
+                <i class="fa-solid fa-rotate-right"></i> Actualizar
+              </button>
+              <span class="collage-count" id="collageCounter">0 notas guardadas</span>
+            </div>
           </div>
 
           <div class="polaroid-grid" id="polaroidGrid"></div>
@@ -1432,6 +1506,97 @@
   </div>
 
   <script>
+    // Configuración de Supabase para el collage compartido
+    const SUPABASE_URL = 'https://jmktpbxsysrnzornxbcd.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_APQsg8sZ4mrN_k7bG7X2yg_weQBsfME';
+    const SUPABASE_TABLE = 'notas_collage';
+
+    // ==================== SONIDOS TIERNOS TIPO JUGUETE CHILLÓN (SIN VOCES) ====================
+    const SqueakAudio = (() => {
+      let ctx = null;
+      let lastSpinSoundTime = 0;
+
+      function ensureContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            ctx = new AudioCtx();
+          }
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      // Chillido corto de juguete de goma
+      function squeak({ startFreq = 780, endFreq = 1320, duration = 0.12, gainPeak = 0.14, delay = 0, type = 'sine' } = {}) {
+        const audioCtx = ensureContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(startFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(120, endFreq), now + duration);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(gainPeak, now + Math.min(0.02, duration * 0.25));
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        playTap() {
+          squeak({ startFreq: 860, endFreq: 1480, duration: 0.11, gainPeak: 0.14 });
+          squeak({ startFreq: 1180, endFreq: 1620, duration: 0.09, gainPeak: 0.11, delay: 0.1 });
+        },
+        playSpin() {
+          const nowMs = performance.now();
+          if (nowMs - lastSpinSoundTime < 220) return;
+          lastSpinSoundTime = nowMs;
+          squeak({ startFreq: 950, endFreq: 1680, duration: 0.1, gainPeak: 0.11, type: 'triangle' });
+        },
+        playStrawberryAppear() {
+          // Campanita/chillido dulce al aparecer fresa
+          squeak({ startFreq: 740, endFreq: 1120, duration: 0.11, gainPeak: 0.12 });
+          squeak({ startFreq: 1120, endFreq: 1580, duration: 0.14, gainPeak: 0.13, delay: 0.11 });
+        },
+        playEatStrawberry() {
+          // Chuidito alegre de premio al comer fresa
+          squeak({ startFreq: 680, endFreq: 1080, duration: 0.09, gainPeak: 0.14, delay: 0 });
+          squeak({ startFreq: 920, endFreq: 1420, duration: 0.09, gainPeak: 0.14, delay: 0.09 });
+          squeak({ startFreq: 1240, endFreq: 1850, duration: 0.15, gainPeak: 0.15, delay: 0.18 });
+        },
+        playAngryOrCry(isCrying = false) {
+          if (isCrying) {
+            squeak({ startFreq: 920, endFreq: 520, duration: 0.18, gainPeak: 0.14, delay: 0 });
+            squeak({ startFreq: 860, endFreq: 480, duration: 0.2, gainPeak: 0.14, delay: 0.2 });
+          } else {
+            squeak({ startFreq: 640, endFreq: 430, duration: 0.13, gainPeak: 0.13, delay: 0, type: 'triangle' });
+            squeak({ startFreq: 700, endFreq: 460, duration: 0.13, gainPeak: 0.13, delay: 0.13, type: 'triangle' });
+          }
+        },
+        playPuff() {
+          squeak({ startFreq: 520, endFreq: 880, duration: 0.14, gainPeak: 0.11, type: 'triangle' });
+        },
+        playDance() {
+          squeak({ startFreq: 820, endFreq: 1250, duration: 0.09, gainPeak: 0.11, delay: 0 });
+          squeak({ startFreq: 980, endFreq: 1450, duration: 0.09, gainPeak: 0.11, delay: 0.12 });
+        },
+        playBounce() {
+          squeak({ startFreq: 560, endFreq: 960, duration: 0.08, gainPeak: 0.1, type: 'triangle' });
+        }
+      };
+    })();
+
     // 1. Cambio entre Inicio, Kinnies, !! y Cui
     const tabs = document.querySelectorAll('.sub-tab');
     const views = {
@@ -1450,6 +1615,9 @@
         Object.values(views).forEach(v => v.classList.remove('active'));
         if (views[target]) {
           views[target].classList.add('active');
+        }
+        if (target === 'notas') {
+          renderCollage();
         }
       });
     });
@@ -1532,6 +1700,7 @@
       economyState.berries += 1;
       saveEconomy();
       updateEconomyUI();
+      SqueakAudio.playTap();
     });
 
     feedBerryBtn.addEventListener('click', () => {
@@ -1539,6 +1708,7 @@
       economyState.berries -= 1;
       saveEconomy();
       updateEconomyUI();
+      SqueakAudio.playEatStrawberry();
       consumeStrawberryEffect();
     });
 
@@ -1696,6 +1866,7 @@
       economyState.equippedHead = economyState.equippedHead === id ? null : id;
       saveEconomy();
       updateEconomyUI();
+      SqueakAudio.playTap();
     }
 
     function buyHeadAccessory(item) {
@@ -1705,6 +1876,7 @@
       economyState.equippedHead = item.id; // Solo 1 accesorio equipado a la vez
       saveEconomy();
       updateEconomyUI();
+      SqueakAudio.playEatStrawberry();
     }
 
     function renderHeadShopAndEquip() {
@@ -1857,12 +2029,13 @@
 
     clearCanvasBtn.addEventListener('click', fillCanvasWhite);
 
-    // 5. Collage ilimitado (+10 pesos cada que se agrega una nota)
+    // 5. Collage compartido en Supabase + respaldo local (+10 pesos por nota enviada)
     const STORAGE_KEY = 'tutii_collage_ilimitado_v1';
     const polaroidGrid = document.getElementById('polaroidGrid');
     const collageCounter = document.getElementById('collageCounter');
+    const refreshCollageBtn = document.getElementById('refreshCollageBtn');
 
-    function loadNotes() {
+    function loadLocalNotes() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
@@ -1872,23 +2045,53 @@
       }
     }
 
-    function saveNotes(notes) {
+    function saveLocalNotes(notes) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
-      } catch {
-        alert('El almacenamiento de tu navegador está lleno.');
-      }
+      } catch {}
     }
 
-    function renderCollage() {
-      const notes = loadNotes();
+    async function fetchSharedNotes() {
+      const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=id,author,image,created_at&order=id.asc`;
+      const response = await fetch(endpoint, {
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`
+        }
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      return Array.isArray(data) ? data : [];
+    }
+
+    async function insertSharedNote(author, image) {
+      const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation'
+        },
+        body: JSON.stringify([{ author, image }])
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      return await response.json();
+    }
+
+    function drawPolaroidList(notes) {
       collageCounter.textContent = `${notes.length} ${notes.length === 1 ? 'nota guardada' : 'notas guardadas'}`;
       polaroidGrid.innerHTML = '';
 
       if (notes.length === 0) {
         const emptyMsg = document.createElement('div');
         emptyMsg.className = 'collage-empty-msg';
-        emptyMsg.textContent = 'Aún no hay notitas aquí. ¡Dibuja la primera arriba y mira cómo crece el collage hacia abajo!';
+        emptyMsg.textContent = 'Aún no hay notitas aquí. ¡Dibuja la primera arriba para compartirla con todos!';
         polaroidGrid.appendChild(emptyMsg);
         return;
       }
@@ -1915,31 +2118,50 @@
       });
     }
 
-    sendNoteBtn.addEventListener('click', () => {
+    async function renderCollage() {
+      const localNotes = loadLocalNotes();
+      drawPolaroidList(localNotes);
+
+      try {
+        const sharedNotes = await fetchSharedNotes();
+        saveLocalNotes(sharedNotes);
+        drawPolaroidList(sharedNotes);
+      } catch {
+        // Si no hay red o la tabla aún no existe, se mantienen las locales
+      }
+    }
+
+    sendNoteBtn.addEventListener('click', async () => {
       if (!hasDrawn) {
         alert('¡Dibuja algo en la notita antes de enviarla!');
         return;
       }
 
       const name = authorInput.value.trim() || 'Anónimo';
-      const dataUrl = canvas.toDataURL('image/png');
-      const notes = loadNotes();
+      const dataUrl = canvas.toDataURL('image/png', 0.85);
 
-      notes.push({
-        author: name,
-        image: dataUrl
-      });
+      sendNoteBtn.disabled = true;
+      try {
+        await insertSharedNote(name, dataUrl);
+        await renderCollage();
+      } catch {
+        const notes = loadLocalNotes();
+        notes.push({ author: name, image: dataUrl });
+        saveLocalNotes(notes);
+        drawPolaroidList(notes);
+      } finally {
+        sendNoteBtn.disabled = false;
+      }
 
-      saveNotes(notes);
-      renderCollage();
       fillCanvasWhite();
       authorInput.value = '';
       addPesos(10); // +10 pesos al agregar una nota en el collage
     });
 
+    refreshCollageBtn.addEventListener('click', renderCollage);
     renderCollage();
 
-    // 6. Físicas, expresiones, rastro arcoiris, estrellas cayendo, correr una vuelta y fresas (+5 pesos)
+    // 6. Físicas, expresiones, sonidos tiernos, rastro arcoiris, estrellas cayendo, correr una vuelta y fresas (+5 pesos)
     const cuiEl = document.getElementById('floatingPet');
     const cuiBody = document.getElementById('cuiBody');
     const cuiEyes = document.getElementById('cuiEyes');
@@ -2212,6 +2434,7 @@
       spinAngle = 0;
       velX += (Math.random() - 0.5) * 4.5;
       velY += (Math.random() - 0.5) * 4.5;
+      SqueakAudio.playSpin();
       setMood('dizzy', 165);
     }
 
@@ -2220,6 +2443,7 @@
       const dirY = (Math.random() - 0.5) * 1.4;
       velX = dirX * (2.6 + Math.random() * 1.8);
       velY = dirY * 2.4;
+      SqueakAudio.playPuff();
       setMood('puff', 95);
     }
 
@@ -2232,6 +2456,7 @@
       strawberryEl.style.display = 'block';
       strawberryActive = true;
       strawberryLife = 420;
+      SqueakAudio.playStrawberryAppear();
     }
 
     function hideStrawberry() {
@@ -2253,11 +2478,13 @@
         spinAngle = 0;
         velX = (Math.random() < 0.5 ? -1 : 1) * 3.2;
         velY = (Math.random() < 0.5 ? -1 : 1) * 2.5;
+        SqueakAudio.playSpin();
         setMood('wink_v', 210);
       } else if (chosen === 'strong') {
         bodyScale = 1.24;
         setMood('strong', 210);
       } else if (chosen === 'dance') {
+        SqueakAudio.playDance();
         setMood('dance', 210);
       } else if (chosen === 'rainbow') {
         setMood('laugh_open', 210);
@@ -2266,6 +2493,7 @@
       } else if (chosen === 'falling_stars') {
         setMood('smirk_sparkle', 210);
       } else if (chosen === 'lap_run') {
+        SqueakAudio.playSpin();
         setMood('laugh_open', 210);
       }
     }
@@ -2274,6 +2502,7 @@
       if (!strawberryActive) return;
       hideStrawberry();
       addPesos(5); // +5 pesos cada que el cui coma una fresa
+      SqueakAudio.playEatStrawberry();
       consumeStrawberryEffect();
     }
 
@@ -2357,15 +2586,18 @@
       if (!wasDraggedCui) {
         const tapMoods = ['wink_v', 'smirk_sparkle', 'kiss_pout', 'laugh_open', 'drool'];
         const chosenTap = tapMoods[Math.floor(Math.random() * tapMoods.length)];
+        SqueakAudio.playTap();
         setMood(chosenTap, 85);
         velY -= 2.2;
       } else if (launchSpeed > 6.5) {
         throwCount++;
         throwResetTimer = 240;
         if (throwCount >= 2) {
+          SqueakAudio.playAngryOrCry(true);
           setMood('crying', 180);
           throwCount = 0;
         } else {
+          SqueakAudio.playAngryOrCry(false);
           setMood('angry', 110);
         }
       }
@@ -2423,15 +2655,18 @@
       if (!wasDraggedCui) {
         const tapMoods = ['wink_v', 'smirk_sparkle', 'kiss_pout', 'laugh_open', 'drool'];
         const chosenTap = tapMoods[Math.floor(Math.random() * tapMoods.length)];
+        SqueakAudio.playTap();
         setMood(chosenTap, 85);
         velY -= 2.2;
       } else if (launchSpeed > 6.5) {
         throwCount++;
         throwResetTimer = 240;
         if (throwCount >= 2) {
+          SqueakAudio.playAngryOrCry(true);
           setMood('crying', 180);
           throwCount = 0;
         } else {
+          SqueakAudio.playAngryOrCry(false);
           setMood('angry', 110);
         }
       }
@@ -2487,9 +2722,11 @@
           cuiBody.setAttribute('fill', rainbowColors[colorIdx]);
         } else if (strawberryPower === 'spin') {
           spinAngle += 12;
+          SqueakAudio.playSpin();
         } else if (strawberryPower === 'dance') {
           velX = Math.sin(breezePhase * 5) * 1.6;
           velY = Math.cos(breezePhase * 8) * 1.4;
+          if (powerTimer % 45 === 0) SqueakAudio.playDance();
         } else if (strawberryPower === 'rainbow_trail') {
           trailSpawnTick++;
           if (trailSpawnTick % 2 === 0) {
@@ -2510,6 +2747,7 @@
           posY = centerY + Math.sin(lapAngle) * radiusY;
           velX = -Math.sin(lapAngle) * 5;
           velY = Math.cos(lapAngle) * 5;
+          SqueakAudio.playSpin();
         }
 
         if (powerTimer === 0) {
@@ -2528,12 +2766,16 @@
             if (roll < 0.25) {
               triggerBlowImpulse();
             } else if (roll < 0.48) {
+              SqueakAudio.playDance();
               setMood('dance', 135);
             } else if (roll < 0.66) {
+              SqueakAudio.playTap();
               setMood('laugh_open', 100);
             } else if (roll < 0.82) {
+              SqueakAudio.playTap();
               setMood('smirk_sparkle', 105);
             } else if (roll < 0.92) {
+              SqueakAudio.playAngryOrCry(false);
               setMood('angry', 100);
             } else {
               triggerDizzySpin();
@@ -2551,6 +2793,7 @@
             velX += Math.sin(breezePhase * 11) * 0.18;
             velY += Math.cos(breezePhase * 9) * 0.18;
             spinAngle += 7.5;
+            SqueakAudio.playSpin();
           } else if (strawberryPower !== 'spin') {
             spinAngle *= 0.85;
           }
@@ -2590,8 +2833,11 @@
           hitWall = true;
         }
 
-        if (hitWall && Math.hypot(velX, velY) > 5.5 && moodTimer <= 0) {
-          setMood('wink_v', 60);
+        if (hitWall && Math.hypot(velX, velY) > 5.5) {
+          SqueakAudio.playBounce();
+          if (moodTimer <= 0) {
+            setMood('wink_v', 60);
+          }
         }
 
         checkStrawberryCollision();
